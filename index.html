@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IGCSE Physics Stop</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+:root{--bg:#f6f6f3;--fg:#1d1d1b;--mu:#6a6a66;--ln:#dcdcd6;--card:#fff;--ac:#1f6f6b;--acf:#e3f0ef;--ok:#2d6a3e;--no:#a33a3a;--am:#a8741a;--sh:0 1px 2px rgba(0,0,0,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecece8;--mu:#a0a09a;--ln:#34342f;--card:#1e1e1c;--ac:#6cc4bd;--acf:#1d2e2d;--ok:#7fc08f;--no:#e58a8a;--am:#e0b050;--sh:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:16px 16px 70px}
+h1{font-size:23px;margin:0}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:16px 0 4px}
+.mu{color:var(--mu);font-size:14px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:6px 0 10px;border-bottom:1px solid var(--ln)}
+nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:var(--sh)}
+button:hover{border-color:var(--ac)}
+button.on,button.pri{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+button.sm{min-height:36px;padding:6px 10px;font-size:14px}
+button.warn.on{background:var(--am);border-color:var(--am);color:#fff}
+button.ghost{background:transparent;box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px;border-radius:14px;min-height:76px}
+.tile .t1{font-weight:600;line-height:1.25}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+label.chk{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;background:var(--card);cursor:pointer;font-size:15px;min-height:40px}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--ac)}
+input[type=number],input[type=text],input[type=date],input[type=email],input[type=password],select{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;min-height:42px}
+textarea{width:100%;min-height:96px;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px}
+.q{white-space:pre-wrap}
+.qimg{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:6px;margin:8px 0;overflow-x:auto}
+.qimg img{display:block;width:100%;height:auto;max-width:800px;margin:0 auto;cursor:zoom-in}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.opts button{font-size:20px;padding:14px}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts .wrong{background:var(--no);color:#fff;border-color:var(--no)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--ln);padding:8px 8px;vertical-align:middle;text-align:left}
+th{color:var(--mu);font-weight:600;font-size:13px}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--ac)}
+.pg{height:5px;background:var(--ln);border-radius:3px;margin:8px 0 12px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ac)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:6px;padding:0 7px;font-size:12px;color:var(--mu);margin:2px 4px 2px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.src{font-style:italic;color:var(--mu);font-size:14px}
+.ms{border-top:1px solid var(--ln);margin-top:12px;padding-top:6px}
+.msrow{margin:10px 0}
+.msh{font-size:13px;color:var(--mu);font-weight:600}
+.ms ul{margin:4px 0 0;padding-left:0;list-style:none}
+.ms li{padding:3px 0}
+.ms li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.ms li.pt{padding-left:4px}
+.gd{font-size:13px;color:var(--mu);margin-top:2px}
+.stepper{display:flex;align-items:center;gap:12px;margin:14px 0}.stepper b{font-size:22px;min-width:70px;text-align:center}
+.flags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.entry{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}
+.entry .head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pt{margin:14px 0 22px;padding-bottom:6px}.syl{background:var(--card,rgba(128,128,128,.10));border-left:4px solid var(--ac,#3b82f6);padding:8px 12px;border-radius:6px}.syl .ref{font-weight:700}.lv{font-size:12px;border:1px solid var(--ln);border-radius:10px;padding:0 7px;margin-left:6px}.lv.sup{border-color:#b45309;color:#b45309}.dg svg{max-width:100%}.pq{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;margin:10px 0}.pq .qt{margin:4px 0 6px;font-weight:600}.pq .ms{margin:2px 0 0 18px}.ex{margin:10px 2px 6px;line-height:1.55}.ex b{font-weight:650}.pt .row2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.pt .row2 button{font-size:13px;padding:5px 10px}.pt .row2 button.on{border-color:var(--ok);color:var(--ok);font-weight:650}.pt .row2 button.on.rv{border-color:#b45309;color:#b45309}.lv.pr{border-color:#7c3aed;color:#7c3aed}.pgb{height:6px;background:rgba(128,128,128,.25);border-radius:4px;overflow:hidden;margin:6px 0}.pgb i{display:block;height:100%;background:var(--ok)}.flg{border:1px dashed #b45309;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:14px}
+.vt{display:flex;gap:6px;margin:12px 0 4px}.vt button{padding:7px 14px}.vt button.on{background:var(--ac,#3b82f6);color:#fff;border-color:transparent}
+.nt{margin:18px 0 26px;padding:0 0 4px}.nt .nh{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:13px;color:var(--mu)}.nt .nh .ref{font-weight:700;color:var(--fg)}
+.nt h4{font-size:17px;line-height:1.35;margin:2px 0 8px;font-weight:650}
+.nt .nbul{margin:4px 0 8px 2px;padding-left:20px;line-height:1.6;font-size:15.5px}.nt .nbul li{margin:6px 0}.nt .nbul b{font-weight:650}
+.nt .nkw{margin:10px 0 6px;padding:8px 12px;border:1px solid var(--ln);border-radius:8px}.nt .nkw .nk{font-size:13px;color:var(--mu);margin-bottom:2px}.nt .nkw ul{margin:4px 0 2px 16px;padding:0;font-size:14.5px;line-height:1.5}.nt .nkw li{margin:3px 0}.nt .nkw .ct{font-size:11px;border:1px solid var(--ln);border-radius:9px;padding:0 6px;margin-left:6px;color:var(--mu)}
+.nt .dg{margin:8px 0}
+.nt .nbul{list-style:none;padding-left:0}.nt .nbul>li{position:relative;padding:3px 0 3px 18px;margin:5px 0}.nt .nbul>li:before{content:'';position:absolute;left:4px;top:.85em;width:6px;height:6px;border-radius:50%;background:var(--ac,#1f6f66)}
+.nt .nbul>li.df{background:rgba(31,111,102,.08);border-left:3px solid var(--ac,#1f6f66);border-radius:0 8px 8px 0;padding:8px 10px 8px 14px}.nt .nbul>li.df:before{display:none}
+.nt .nbul>li.su:not(.df){border-left:3px solid #b45309;padding-left:14px}.nt .nbul>li.su:before{display:none}.nt .sb{font-style:normal;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#b45309;border:1px solid #b45309;border-radius:8px;padding:0 6px;margin-right:6px}
+.nt .nsub{margin:4px 0 0 4px;padding-left:18px;list-style:disc;font-size:14.5px;line-height:1.5}.nt .nsub li{margin:3px 0}.nt b.fm{font-weight:650;background:rgba(128,128,128,.14);padding:0 5px;border-radius:5px;white-space:nowrap}
+.nt .nsp{margin:2px 0 8px;font-size:13px;color:var(--mu)}.nt .nsp summary{cursor:pointer;list-style:none}.nt .nsp summary:before{content:'+ '}.nt .nsp[open] summary:before{content:'- '}.nt .nsp ul{margin:4px 0 0 18px;padding:0}.nt .nsp li{margin:3px 0;line-height:1.45}
+.nt .ntm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.nt .ntm .nk{font-size:12px;color:var(--mu);margin-right:2px}.nt .chip{font-size:12.5px;border:1px solid var(--ln);border-radius:12px;padding:1px 9px}
+.nt .we{margin:10px 0;padding:10px 14px;border:1px solid var(--ln);border-left:4px solid #7c3aed;border-radius:8px}.nt .we .nk{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#7c3aed}.nt .we p{margin:6px 0}.nt .we ol{margin:4px 0 4px 20px;padding:0;line-height:1.6}.nt .we .wea{font-weight:650}.nt .np{margin:2px 0 8px;line-height:1.55;font-size:15px}
+
+.chh{font-size:19px;margin:22px 0 4px;border-bottom:1px solid var(--ln);padding-bottom:4px}
+.big{font-size:36px;font-weight:650;line-height:1.1}
+.notes ul{padding-left:20px;margin:6px 0}.notes li{margin:5px 0}
+.notes img{max-width:100%;border:1px solid var(--ln);border-radius:8px;margin:6px 0;background:#fff}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);overflow:auto;z-index:20;padding:12px;cursor:zoom-out}
+#zoom img{display:block;margin:0 auto;width:min(1500px,220%);max-width:none;background:#fff}
+#ann{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;padding:12px}
+#ann .cv{min-height:420px}#ann .tb2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0}#ann .tb{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0;z-index:2;border-bottom:1px solid var(--ln)}
+.cv{position:relative}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0;min-height:30px}.sw.on{border-color:var(--fg)}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{margin-top:40px;font-size:12px;color:var(--mu)}
+@media(max-width:560px){.opts{grid-template-columns:repeat(2,1fr)}body{font-size:16px}}
+.sp{font-size:12.5px;color:var(--mu,#777);margin:2px 0 8px;line-height:1.45;border-left:3px solid var(--bd,#ddd);padding-left:8px}/*P6CSS*/.p6 p{line-height:1.6}.p6d{border:1px solid var(--ln);border-radius:10px;margin:10px 0;padding:8px 14px}.p6d summary{cursor:pointer;padding:4px 0;font-size:16px}.p6d[open] summary{margin-bottom:6px}
+.p6 .nk{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);display:block;margin:10px 0 2px}.p6 .p6m .nk,.p6 .p6b .nk{margin-top:12px}
+.p6 .p6h{margin:4px 0 4px 20px;padding:0;line-height:1.6}.p6 .p6h li{margin:5px 0}.p6 ul{line-height:1.55;margin:4px 0 4px 18px;padding:0}.p6 li{margin:3px 0}
+.p6 .p6m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.p6 .p6m .nk{width:100%}.p6 .chip{font-size:12.5px;border:1px solid var(--ln);border-radius:12px;padding:1px 9px}
+.p6 .p6b{border-left:3px solid #b45309;padding-left:12px;margin-top:10px}.p6 .p6a{font-style:italic;margin:4px 0 8px}
+.p6 .p6g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.p6 .p6g>div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px}@media(max-width:560px){.p6 .p6g{grid-template-columns:1fr}}
+.p6 .we{margin:10px 0;padding:8px 14px;border:1px solid var(--ln);border-left:4px solid #7c3aed;border-radius:8px}
+/*P6END*/</style>
+</head>
+<body>
+<main>
+<header><h1>IGCSE Physics Stop</h1><div id="hello" class="mu"></div></header>
+<nav id="nav"></nav>
+<div id="app"><p class="mu">Loading questions...</p></div>
+</main>
+<script>
+const CH={1:"Physical quantities and measurement",2:"Motion",3:"Mass and weight",4:"Density",5:"Forces",6:"Momentum",7:"Energy, work and power",8:"Pressure",9:"Kinetic particle model of matter",10:"Thermal properties and temperature",11:"Transfer of thermal energy",12:"General properties of waves",13:"Light",14:"Electromagnetic spectrum",15:"Sound",16:"Simple phenomena of magnetism",17:"Electrical quantities",18:"Electric circuits",19:"Electrical safety",20:"Electromagnetic effects",21:"The nuclear model of the atom",22:"Radioactivity",23:"The Earth and the Solar System",24:"Stars and the Universe"};
+const SES={m:"Feb/Mar",s:"May/Jun",w:"Oct/Nov"};
+const PN={2:"Paper 2 (MCQ)",4:"Paper 4 (theory)",6:"Paper 6 (practical)"};
+const PERMARK={2:1.1,4:0.94,6:1.5}; // minutes per mark
+const $=s=>document.querySelector(s), app=$('#app');
+let D={2:[],4:[],6:[]}, ST={4:[],6:[]}, ALL=[], BY={}, NOTES={}, chunks={}, urls={}, T=null, timer=null, tab='topics';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const yr=s=>2000+parseInt(s.slice(1)); const sk=s=>yr(s)*10+({m:1,s:2,w:3})[s[0]];
+const sname=it=>`${SES[it.s[0]]} ${yr(it.s)} P${it.v}`;
+const iid=it=>[it.p,it.s,it.v,it.q,it.pt||''].join('-');
+const qlabel=it=>it.p==2?`Q${it.q}`:`Q${it.q}${it.pt?'('+it.pt+')':''}`;
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+/*BACKEND-START*/
+let LSKEY='physquiz.anon', cloud=null, UID=null, SB=null, SBUSER=null, status='Saved on this device only';
+const pushedI={}, pushed={};
+async function getText(n){const {data,error}=await SB.storage.from('phys').download(n);if(error)throw error;return data.text()}
+const SURL={};
+async function signed(n){if(SURL[n]&&SURL[n].exp>Date.now())return SURL[n].url;const {data,error}=await SB.storage.from('phys').createSignedUrl(n,3600);if(error)throw error;SURL[n]={url:data.signedUrl,exp:Date.now()+3000*1000};return data.signedUrl}
+/* images: try a byte range first so only the needed picture downloads; fall back to the whole chunk file */
+const FULL={}; let NORANGE=false;
+async function getBuf(n){return null}
+async function getRange(n,off,len){
+  const f=n+'.bin';
+  if(FULL[f]){const b=await FULL[f];return b.slice(off,off+len)}
+  if(!NORANGE)try{
+    const r=await fetch(await signed(f),{headers:{Range:'bytes='+off+'-'+(off+len-1)}});
+    if(r.status==206){const b=await r.arrayBuffer();if(b.byteLength==len)return b}
+    else if(r.ok){const b=await r.arrayBuffer();FULL[f]=Promise.resolve(b);return b.slice(off,off+len)}
+    NORANGE=true;
+  }catch(e){NORANGE=true}
+  FULL[f]=(async()=>{const {data,error}=await SB.storage.from('phys').download(f);if(error)throw error;return data.arrayBuffer()})();
+  const b=await FULL[f];return b.slice(off,off+len);
+}
+async function push(){
+  try{
+    const rows=[];
+    for(const [k,v] of Object.entries(store.items)){ if(pushedI[k]!==(v.ts||0)) rows.push({user_id:UID,key:k,e:v.e,t:v.t,n:v.n||1,ts:v.ts||0}) }
+    for(let i=0;i<rows.length;i+=500){
+      const part=rows.slice(i,i+500); const {error}=await SB.from('progress_phys').upsert(part,{onConflict:'user_id,key'}); if(error)throw error;
+      part.forEach(r=>pushedI[r.key]=r.ts);
+    }
+    const ph=JSON.stringify(store.profile);
+    if(ph!==pushed.profile){const {error}=await SB.from('profile_phys').upsert({user_id:UID,data:store.profile}); if(error)throw error; pushed.profile=ph}
+    status='Saved to your account ('+SBUSER+')';
+  }catch(e){status='Saved on this device only (sync failed)'}
+  hello();
+}
+async function initCloud(){
+  try{
+    for(let from=0;;from+=1000){
+      const {data,error}=await SB.from('progress_phys').select('key,e,t,n,ts').range(from,from+999); if(error)throw error;
+      data.forEach(v=>{const l=store.items[v.key]; if(!l||v.ts>(l.ts||0)) store.items[v.key]={e:v.e,t:v.t,n:v.n,ts:v.ts}; pushedI[v.key]=v.ts});
+      if(data.length<1000)break;
+    }
+    const {data:pr}=await SB.from('profile_phys').select('data').eq('user_id',UID).maybeSingle();
+    if(pr&&pr.data){store.profile=mergeProfile(pr.data,store.profile);pushed.profile=JSON.stringify(pr.data)}
+    cloud=true; status='Saved to your account ('+SBUSER+')'; localSave(); push();
+  }catch(e){status='Saved on this device only (sync failed)'}
+  hello(); if(!T&&['topics','weak','profile'].includes(tab))nav(tab);
+}
+window.profileExtra=function(){const lo=document.getElementById('lo');if(lo){lo.innerHTML='<button id="so">Log out</button>';document.getElementById('so').onclick=async()=>{await SB.auth.signOut();location.reload()}}};
+const inp='style="width:100%"';
+function authScreen(msg){
+  $('#nav').innerHTML=''; $('#hello').textContent='';
+  app.innerHTML=`<div class="card" style="max-width:400px"><h2 style="margin-top:0">Log in</h2>
+  <div class="row"><input id="em" type="email" placeholder="Email" autocomplete="email" ${inp}></div>
+  <div class="row"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" ${inp}></div>
+  <div class="row"><button class="pri" id="li">Log in</button><button id="su">Sign up</button></div><p class="mu" id="am">${esc(msg||'New here? Sign up, then log in.')}</p></div>`;
+  const say=m=>$('#am').textContent=m;
+  $('#li').onclick=async()=>{say('Logging in...');const {data,error}=await SB.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value}); if(error)return say(error.message); afterLogin(data.session)};
+  $('#su').onclick=async()=>{say('Signing up...');const {data,error}=await SB.auth.signUp({email:$('#em').value.trim(),password:$('#pw').value}); if(error)return say(error.message);
+    if(data.session)afterLogin(data.session); else say('Check your email to confirm, then log in.')};
+}
+async function afterLogin(session){
+  UID=session.user.id; SBUSER=session.user.email; LSKEY='physquiz.v2.'+UID;
+  loadLocal();
+  $('#nav').innerHTML=''; app.innerHTML='<p class="mu">Loading questions...</p>';
+  try{await load()}catch(e){
+    app.innerHTML=`<div class="card"><h2>Could not load</h2><p>You are logged in as ${esc(SBUSER)}, but the question files could not be loaded (${esc(e.message)}). If you are not approved yet, ask the owner. Otherwise check that the data files are uploaded to the quiz bucket.</p><button id="so2">Log out</button></div>`;
+    $('#so2').onclick=async()=>{await SB.auth.signOut();location.reload()};
+  }
+}
+async function startApp(){
+  if(!window.SB_CONFIG||!SB_CONFIG.url||SB_CONFIG.url.includes('YOUR')){app.innerHTML='<p>Edit config.js and paste in your Supabase project URL and key.</p>';return}
+  SB=supabase.createClient(SB_CONFIG.url,SB_CONFIG.key);
+  const {data}=await SB.auth.getSession();
+  if(data&&data.session)afterLogin(data.session); else authScreen();
+}
+/*BACKEND-END*/
+
+/* ---------- store ---------- */
+let store={items:{},profile:{}}, saveT=null;
+function loadLocal(){store={items:{},profile:{}};try{const r=localStorage.getItem(LSKEY);if(r)store=Object.assign(store,JSON.parse(r))}catch(e){}store.profile=store.profile||{};store.items=store.items||{}}
+function localSave(){try{localStorage.setItem(LSKEY,JSON.stringify(store))}catch(e){}}
+const save=()=>{localSave();if(cloud){clearTimeout(saveT);saveT=setTimeout(push,1500)}};
+const P=()=>store.profile;
+const X=id=>{const p=P();p.x=p.x||{};return p.x[id]||(p.x[id]={})};
+const Xg=id=>(P().x||{})[id]||{};
+function mergeProfile(r,l){
+  const days=[...new Set([...(r.days||[]),...(l.days||[])])].sort().slice(-300);
+  const out=Object.assign({},r,l.name?l:{},{days});
+  const cl=Math.max(r.mustCleared||0,l.mustCleared||0); const cands=[r.must,l.must].filter(Boolean).sort((a,b)=>b.ts-a.ts);
+  out.mustCleared=cl; out.must=(cands[0]&&cands[0].ts>cl)?cands[0]:null;
+  const x={};for(const src of [r.x||{},l.x||{}])for(const [k,v] of Object.entries(src)){if(!x[k]||(v.ts||0)>(x[k].ts||0))x[k]=v}out.x=x;
+  const rv={};for(const src of [r.rv||{},l.rv||{}])for(const [k,v] of Object.entries(src)){if(!rv[k]||(v.ts||0)>(rv[k].ts||0))rv[k]=v}out.rv=rv;
+  const seen=new Set();out.runs=[...(r.runs||[]),...(l.runs||[])].filter(a=>{const k=a.ts+'-'+a.p;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.ts-b.ts).slice(-300);
+  const dl={};for(const src of [r.daily||{},l.daily||{}])for(const [k,v] of Object.entries(src))dl[k]=Math.max(dl[k]||0,v);out.daily=dl;
+  out.last=((r.last&&l.last)?(r.last.ts>l.last.ts?r.last:l.last):(r.last||l.last))||null;
+  if(r.lastCleared||l.lastCleared){out.lastCleared=Math.max(r.lastCleared||0,l.lastCleared||0);if(out.last&&out.last.ts<=out.lastCleared)out.last=null}
+  return out;
+}
+function hello(){
+  const p=P(), bits=[]; let g=p.name?'Hi '+p.name+'.':'';
+  if(p.exam){const d=Math.ceil((new Date(p.exam)-new Date())/864e5); if(d>=0) bits.push(d+' day'+(d==1?'':'s')+' to your first exam')}
+  if(p.target) bits.push('target '+p.target);
+  $('#hello').textContent=[g,bits.join(' · ')].filter(Boolean).join(' ');
+}
+function streak(){const ds=new Set(P().days||[]);let n=0,d=new Date();if(!ds.has(today()))d.setDate(d.getDate()-1);
+  while(true){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(ds.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function bump(n){const p=P();p.daily=p.daily||{};p.daily[today()]=(p.daily[today()]||0)+n;const dy=p.days||(p.days=[]);if(!dy.includes(today())){dy.push(today());p.days=dy.slice(-300)}}
+
+/* ---------- load ---------- */
+async function load(){
+  const j=async u=>JSON.parse(await getText(u));
+  const [a,b,c,s4,s6,nt]=await Promise.all([j('items2.json'),j('items4.json'),j('items6.json'),j('stems4.json'),j('stems6.json'),j('notes.json').catch(()=>({}))]);
+  D[2]=a;D[4]=b;D[6]=c;ST[4]=s4;ST[6]=s6;NOTES=nt;
+  ALL=[...a,...b,...c]; ALL.forEach(x=>{x.id=iid(x);BY[x.id]=x});
+  nav('topics'); hello(); initCloud();
+}
+async function binUrl(p,i){
+  const key=p+':'+i[0]+':'+i[1]; if(urls[key])return urls[key];
+  urls[key]=getRange('img'+p+'_'+i[0],i[1],i[2]).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))); return urls[key];
+}
+function preload(list){list.slice(0,6).forEach(it=>{if(it.i)binUrl(it.p,it.i)})}
+
+/* ---------- helpers ---------- */
+const TABS=[['topics','Topics'],['papers','Papers'],['custom','Custom test'],['weak','Weak spots'],['revise','Revise'],['profile','Profile']];
+function nav(t){
+  if(timer){clearInterval(timer);timer=null}
+  T=null; tab=t; window.scrollTo(0,0);
+  if(P().must&&BY[P().must.ids[0]]){lockScreen();return}
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==t||(k=='topics'&&t=='chapter')?'on':''}" data-t="${k}">${l}</button>`).join('');
+  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>nav(b.dataset.t));
+  ({topics,papers,custom,weak,revise,profile})[t]();
+}
+function ring(p,sz){sz=sz||56;const r=sz/2-5,c=2*Math.PI*r,col=p==null?'var(--ln)':p>=.75?'var(--ok)':p>=.5?'var(--am)':'var(--no)';
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--ln)" stroke-width="5"/>${p==null?'':`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${sz*.26}" fill="currentColor">${p==null?'–':Math.round(p*100)}</text></svg>`}
+const stat=id=>store.items[id];
+const inLog=it=>{const s=stat(it.id),x=Xg(it.id);if(x.nl)return false;if(x.tr||x.ad)return true;return !!(s&&s.e<s.t)};
+const logList=()=>ALL.filter(inLog);
+function chAcc(c){let e=0,t=0;ALL.forEach(it=>{if(it.ch.includes(c)){const s=store.items[it.id];if(s){e+=s.e;t+=s.t}}});return t?e/t:null}
+const ct=t=>String(t||'').split('\n').filter(l=>!/^(ETIRW|TON|OD|NIGRAM|SIHT|NI|N)$/.test(l.trim())&&!/^\[Total:?\s*\d+\]$/.test(l.trim())).join('\n').trim();
+async function imgHTML(it){try{return `<div class="qimg"><img alt="question" src="${await binUrl(it.p,it.i)}"></div>`}catch(e){return `<div class="q card"><b>Image file missing or unreadable:</b> img${it.p}_${it.i[0]}.bin (${esc((e&&e.message)||String(e))}). Upload that file to the quiz bucket.</div>`}}
+async function body(it){
+  let h='';
+  if(it.si!=null){const s=ST[it.p][it.si]; h+=s.i?await imgHTML({p:it.p,i:s.i}):`<div class="q card">${esc(ct(s.t))}</div>`}
+  h+=it.i?await imgHTML(it):`<div class="q ${it.p==2?'':'card'}">${esc(ct(it.t))}</div>`;
+  return h;
+}
+const pts=a=>String(a||'').split(/;\s*/).map(s=>s.replace(/^[\s\/]+|[\s\/]+$/g,'')).filter(Boolean);
+function msStatic(it){
+  if(it.p==2)return `<div class="ms"><b>Answer: ${esc(it.a)}</b></div>`;
+  const rows=it.rows&&it.rows.length?it.rows:null;
+  if(!rows)return '<div class="ms mu">No mark scheme found for this part.</div>';
+  return '<div class="ms">'+rows.map(r=>`<div class="msrow"><div class="msh">${esc(r[0])} · ${r[2]} mark${r[2]==1?'':'s'}</div><ul>${pts(r[1]).map(p=>`<li class="pt">• ${esc(p)}</li>`).join('')}</ul>${r[3]?`<div class="gd">${esc(r[3])}</div>`:''}</div>`).join('')+'</div>';
+}
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.qimg img,.notes img');if(im&&!e.target.closest('#ann')){const z=document.createElement('div');z.id='zoom';z.innerHTML='<img src="'+im.src+'" alt="zoomed">';z.onclick=()=>z.remove();document.body.appendChild(z)}});
+
+/* ---------- flags: tricky, slip, annotate ---------- */
+function flagBar(el,it,opt){
+  opt=opt||{};
+  const draw=()=>{const x=Xg(it.id),s=stat(it.id),miss=s&&s.e<s.t;
+    el.innerHTML=`<div class="flags"><button class="sm warn ${x.tr?'on':''}" data-f="tr">${x.tr?'Flagged tricky':'Flag as tricky'}</button>${(miss||x.nl||opt.written)&&!opt.noSlip?`<button class="sm warn ${x.nl?'on':''}" data-f="nl">${x.nl?'Slip: not in log (undo)':'Accidental slip, do not log'}</button>`:''}<button class="sm" data-f="an">${x.tx||(x.sk&&x.sk.length)?'Edit note or drawing':'Add note or drawing'}</button></div>`;
+    el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f,xx=X(it.id);
+      if(f=='tr'){xx.tr=xx.tr?0:1}else if(f=='nl'){xx.nl=xx.nl?0:1}else{annotate(it);return}
+      xx.ts=Date.now();save();draw();if(opt.onchange)opt.onchange()});};
+  window.__fr=draw; draw();
+}
+async function annotate(it,pre){
+  const x=X(it.id); let strokes=JSON.parse(JSON.stringify(x.sk||[])), col='#d62828', wd=2.8, erase=false, mode='draw', tool='pen', redo=[], penOnly=false, sx=0, sy=0;
+  const ov=document.createElement('div'); ov.id='ann';
+  ov.innerHTML=`<div class="tb"><button id="aclose">Close</button><button class="pri" id="asave">Save</button>
+   ${['#d62828','#1d4ed8','#15803d','#111111','#eab308','#f97316','#7c3aed'].map(c=>`<button class="sw ${c==col?'on':''}" data-c="${c}" style="background:${c}" aria-label="colour"></button>`).join('')}
+   <button class="sm on" data-t="pen">Pen</button><button class="sm" data-t="hl">Highlighter</button><button class="sm" data-t="line">Line</button><button class="sm" data-t="box">Box</button><button class="sm" id="aer">Eraser</button><button class="sm" id="aw">Size: M</button><button class="sm" id="aun">Undo</button><button class="sm" id="are">Redo</button><button class="sm" id="acl">Clear</button><button class="sm" id="apo">Pencil only: off</button><button class="sm" id="amd">Mode: draw</button></div>
+   <div class="mu">${esc(sname(it))} ${qlabel(it)}. Draw with Apple Pencil or finger. Switch to scroll mode to move the page.</div>
+   <div class="cv" id="cv"><div id="abody"><p class="mu">Loading...</p></div><canvas id="can"></canvas></div>
+   ${pre?'':`<label class="mu" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="alg" ${x.ad?'checked':''}> Add this to my mistake log</label>`}<h3>Notes</h3><textarea id="atx" placeholder="${pre?'Rough work or notes':'Why did I miss this? What is the trick?'}"></textarea>`;
+  document.body.appendChild(ov); document.body.style.overflow='hidden';
+  $('#abody').innerHTML=await body(it); $('#atx').value=x.tx||'';
+  const cv=$('#cv'),can=$('#can'),g=can.getContext('2d');
+  const W=()=>cv.clientWidth;
+  const paint=()=>{const w=cv.clientWidth,h=cv.clientHeight,r=window.devicePixelRatio||1;can.width=w*r;can.height=h*r;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
+    strokes.forEach(s=>{g.globalAlpha=s.a||1;g.strokeStyle=s.c;g.lineWidth=s.w;g.beginPath();for(let i=0;i<s.p.length;i+=2){const px=s.p[i]*w,py=s.p[i+1]*w;i?g.lineTo(px,py):g.moveTo(px,py)}if(s.p.length==2)g.lineTo(s.p[0]*w+.1,s.p[1]*w);g.stroke()})};
+  new ResizeObserver(paint).observe(cv); paint();
+  let cur=null;
+  const pos=e=>{const r=can.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
+  can.onpointerdown=e=>{if(mode!='draw')return;if(e.pointerType=='pen')penOnly=true,$('#apo').textContent='Pencil only: on';if(penOnly&&e.pointerType=='touch')return;can.setPointerCapture(e.pointerId);const p=pos(e);sx=p[0];sy=p[1];redo=[];
+    if(erase){cur={er:1,p:[]};eraseAt(p)}
+    else{const hl=tool=='hl';cur={c:col,w:hl?wd*5:wd,p:[+p[0].toFixed(4),+p[1].toFixed(4)]};if(hl)cur.a=.35;strokes.push(cur)}
+    paint();e.preventDefault()};
+  can.onpointermove=e=>{if(!cur)return;if(penOnly&&e.pointerType=='touch')return;const p=pos(e);if(cur.er){eraseAt(p);paint();return}
+    const f=v=>+v.toFixed(4);
+    if(tool=='line'){cur.p=[f(sx),f(sy),f(p[0]),f(p[1])];paint();return}
+    if(tool=='box'){cur.p=[f(sx),f(sy),f(p[0]),f(sy),f(p[0]),f(p[1]),f(sx),f(p[1]),f(sx),f(sy)];paint();return}
+    const n=cur.p.length;if(Math.hypot(p[0]-cur.p[n-2],p[1]-cur.p[n-1])>.0015){cur.p.push(f(p[0]),f(p[1]));paint()}};
+  can.onpointerup=can.onpointercancel=()=>{cur=null};
+  function eraseAt(p){const r=.025;strokes=strokes.filter(s=>{for(let i=0;i<s.p.length;i+=2)if(Math.hypot(s.p[i]-p[0],s.p[i+1]-p[1])<r)return false;return true})}
+  ov.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;erase=false;$('#aer').classList.remove('on');ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t==tool));ov.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x==b))});
+  $('#aer').onclick=()=>{erase=!erase;$('#aer').classList.toggle('on',erase);ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',!erase&&x.dataset.t==tool))};
+  const SZ=[[1.6,'S'],[2.8,'M'],[5,'L']];let si=1;$('#aw').onclick=()=>{si=(si+1)%3;wd=SZ[si][0];$('#aw').textContent='Size: '+SZ[si][1]};
+  ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;erase=false;$('#aer').classList.remove('on');ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x==b));if(tool=='hl'&&col=='#111111'){col='#eab308';ov.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x.dataset.c==col))}});
+  $('#are').onclick=()=>{const r=redo.pop();if(r){strokes.push(r);paint()}};
+  $('#apo').onclick=()=>{penOnly=!penOnly;$('#apo').textContent='Pencil only: '+(penOnly?'on':'off')};
+  $('#aun').onclick=()=>{const u=strokes.pop();if(u)redo.push(u);paint()}; $('#acl').onclick=()=>{strokes=[];redo=[];paint()};
+  $('#amd').onclick=()=>{mode=mode=='draw'?'scroll':'draw';$('#amd').textContent='Mode: '+mode;can.style.pointerEvents=mode=='draw'?'auto':'none'};
+  const close=()=>{ov.remove();document.body.style.overflow='';};
+  $('#aclose').onclick=close;
+  $('#asave').onclick=()=>{const xx=X(it.id);xx.sk=strokes.slice(-400);xx.tx=$('#atx').value.slice(0,3000);if(!pre){if($('#alg').checked&&(xx.tx.trim()||xx.sk.length)){xx.ad=1;xx.nl=0}else xx.ad=0}xx.ts=Date.now();save();close();if(window.__fr)window.__fr();if(window.__annDone)window.__annDone()};
+}
+function strokeOverlay(wrap,strokes){
+  if(!strokes||!strokes.length)return;
+  wrap.style.position='relative'; const c=document.createElement('canvas'); c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; wrap.appendChild(c);
+  const paint=()=>{const w=wrap.clientWidth,h=wrap.clientHeight,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.lineCap='round';g.lineJoin='round';
+    strokes.forEach(s=>{g.globalAlpha=s.a||1;g.strokeStyle=s.c;g.lineWidth=s.w;g.beginPath();for(let i=0;i<s.p.length;i+=2){const px=s.p[i]*w,py=s.p[i+1]*w;i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()})};
+  new ResizeObserver(paint).observe(wrap); paint();
+}
+
+/* ---------- mistake log ---------- */
+function entryHTML(it,opt){
+  opt=opt||{};const s=stat(it.id),x=Xg(it.id);
+  const snip=it.t?esc(ct(it.t).replace(/\s+/g,' ').slice(0,110)):'';
+  return `<div class="entry" data-id="${it.id}"><div class="head"><div><div class="src">${esc(sname(it))} ${qlabel(it)}${s?` · ${s.e}/${s.t} marks`:''}${x.tr?' · tricky':''}${missN(it)>1?' · missed '+missN(it)+' times':''}${x.ad&&!x.tr?' · noted':''}</div>${snip?`<div class="mu">${snip}${it.t.length>110?'…':''}</div>`:''}<div>${it.ch.map(c=>`<span class="tag">${c}. ${CH[c]}</span>`).join('')}</div></div>
+  <div class="row" style="margin:0"><button class="sm" data-a="open">Open question</button>${opt.noRemove?'':'<button class="sm ghost" data-a="rm">Remove (slip)</button>'}</div></div><div class="ebody"></div></div>`;
+}
+function bindEntries(root,after){
+  root.querySelectorAll('.entry').forEach(en=>{
+    const it=BY[en.dataset.id], eb=en.querySelector('.ebody'); let open=false;
+    const draw=async()=>{
+      if(!open){eb.innerHTML='';en.querySelector('[data-a=open]').textContent='Open question';return}
+      en.querySelector('[data-a=open]').textContent='Close';
+      const x=Xg(it.id),s=stat(it.id);
+      eb.innerHTML=`<div class="qw"><p class="mu">Loading...</p></div>${x.ans?`<div class="mu">Your answer</div><div class="q card" style="margin:4px 0">${esc(x.ans)}</div>`:''}${x.pick?`<div class="mu">You chose ${esc(x.pick)}</div>`:''}<div class="row"><button class="sm pri" data-a="ms">Show mark scheme</button></div><div class="mw"></div>${x.tx?`<div class="mu">Your note</div><div class="q card" style="margin:4px 0">${esc(x.tx)}</div>`:''}<div class="fb"></div>`;
+      eb.querySelector('.qw').innerHTML=await body(it);
+      strokeOverlay(eb.querySelector('.qw'),x.sk);
+      eb.querySelector('[data-a=ms]').onclick=e=>{const mw=eb.querySelector('.mw');if(mw.innerHTML){mw.innerHTML='';e.target.textContent='Show mark scheme'}else{mw.innerHTML=msStatic(it);e.target.textContent='Hide mark scheme'}};
+      flagBar(eb.querySelector('.fb'),it,{noSlip:true,onchange:()=>{if(after)after()}});
+      window.__annDone=()=>{if(open)draw()};
+    };
+    en.querySelector('[data-a=open]').onclick=()=>{open=!open;draw()};
+    const rm=en.querySelector('[data-a=rm]'); if(rm)rm.onclick=()=>{const xx=X(it.id);xx.nl=1;xx.tr=0;xx.ad=0;xx.ts=Date.now();save();en.remove();if(after)after()};
+  });
+}
+function logHTML(list,title,mode){
+  if(!list.length)return '<p class="mu">Nothing in the mistake log here. Questions you miss or flag as tricky show up here.</p>';
+  mode=mode||'topic';
+  if(mode==='rep')return '<div class="chh">Most repeated first <span class="mu">'+list.length+'</span></div>'+list.slice().sort((a,b)=>missN(b)-missN(a)||(Xg(b.id).ts||0)-(Xg(a.id).ts||0)).map(it=>entryHTML(it)).join('');
+  if(mode==='new')return '<div class="chh">Newest first <span class="mu">'+list.length+'</span></div>'+list.slice().sort((a,b)=>((stat(b.id)||{}).ts||0)-((stat(a.id)||{}).ts||0)).map(it=>entryHTML(it)).join('');
+  if(mode==='rtop'){const byc2={};list.forEach(it=>{const c=Math.min(...it.ch.concat([99]));(byc2[c]=byc2[c]||[]).push(it)});
+    const w=c=>byc2[c].reduce((a,it)=>a+missN(it),0);
+    return Object.keys(byc2).sort((a,b)=>w(b)-w(a)).map(c=>`<div class="chh">${c==99?'Untagged':c+'. '+CH[c]} <span class="mu">${byc2[c].length} in log · missed ${w(c)} times in total</span></div>`+byc2[c].sort((a,b)=>missN(b)-missN(a)).map(it=>entryHTML(it)).join('')).join('')}
+  const byc={};list.forEach(it=>{const c=Math.min(...it.ch.concat([99]));(byc[c]=byc[c]||[]).push(it)});
+  return Object.keys(byc).sort((a,b)=>a-b).map(c=>`<div class="chh">${c==99?'Untagged':c+'. '+CH[c]} <span class="mu">${byc[c].length}</span></div>`+byc[c].sort((a,b)=>sk(b.s)-sk(a.s)).map(it=>entryHTML(it)).join('')).join('');
+}
+function logText(list){
+  const byc={};list.forEach(it=>{const c=Math.min(...it.ch.concat([99]));(byc[c]=byc[c]||[]).push(it)});
+  return Object.keys(byc).sort((a,b)=>a-b).map(c=>{
+    return (c==99?'Untagged':c+' '+CH[c])+'\n'+byc[c].map(it=>{const s=stat(it.id),x=Xg(it.id);
+      const ans=it.p==2?'Answer: '+it.a:(it.rows||[]).map(r=>r[1]).join(' / ');
+      return `${sname(it)} ${qlabel(it)}${s?` (${s.e}/${s.t})`:''}\n- ${ans}${x.tx?'\n- Note: '+x.tx:''}`}).join('\n')}).join('\n\n');
+}
+
+
+/* ---------- export the mistake log as a .docx ---------- */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  files.forEach(f=>{const nm=enc.encode(f.name),d=f.data,crc=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length});
+  const cdl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+const xe=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+/* runs: array of [text,bold] ; o: {sz,col,b,a} */
+const wp=(runs,o)=>{o=o||{};if(typeof runs=='string')runs=[[runs,o.bold]];
+  return `<w:p><w:pPr><w:spacing w:before="${o.b||0}" w:after="${o.a==null?80:o.a}"/></w:pPr>${runs.map(([t,b])=>String(t).split('\n').map((ln,i)=>`<w:r><w:rPr>${b?'<w:b/>':''}${o.sz?`<w:sz w:val="${o.sz}"/>`:''}${o.col?`<w:color w:val="${o.col}"/>`:''}</w:rPr>${i?'<w:br/>':''}<w:t xml:space="preserve">${xe(ln)}</w:t></w:r>`).join('')).join('')}</w:p>`};
+const wimg=(rid,id,cx,cy)=>`<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="img${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="img${id}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+function loadImg(u){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('image'));im.src=u})}
+async function itemPng(it,x){
+  const ims=[];let stemText=null;
+  if(it.si!=null){const s=ST[it.p][it.si];if(s.i)ims.push(await loadImg(await binUrl(it.p,s.i)));else stemText=ct(s.t)}
+  if(it.i)ims.push(await loadImg(await binUrl(it.p,it.i)));
+  if(!ims.length)return {stemText};
+  const W=Math.max(...ims.map(m=>m.naturalWidth)),hs=ims.map(m=>m.naturalHeight*W/m.naturalWidth),H=Math.round(hs.reduce((a,b)=>a+b,0));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  let y=0;ims.forEach((m,i)=>{g.drawImage(m,0,y,W,hs[i]);y+=hs[i]});
+  let drew=false;
+  if(x.sk&&x.sk.length&&stemText==null&&it.i){const k=W/700;g.lineCap='round';g.lineJoin='round';
+    x.sk.forEach(s=>{if(!s.p||s.er)return;g.globalAlpha=s.a||1;g.strokeStyle=s.c;g.lineWidth=s.w*k;g.beginPath();for(let i=0;i<s.p.length;i+=2){const px=s.p[i]*W,py=s.p[i+1]*W;i?g.lineTo(px,py):g.moveTo(px,py)}if(s.p.length==2)g.lineTo(s.p[0]*W+.1,s.p[1]*W);g.stroke()});drew=true}
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  return {png:new Uint8Array(await blob.arrayBuffer()),w:W,h:H,drew,stemText,hadStrokes:!!(x.sk&&x.sk.length)};
+}
+function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},5000)}
+async function exportDoc(list,title,say){
+  if(!list.length){say('Nothing in the log to export.');return}
+  const byc={};list.forEach(it=>{const c=Math.min(...it.ch.concat([99]));(byc[c]=byc[c]||[]).push(it)});
+  const body=[],media=[],rels=[];let n=0,done=0;
+  body.push(wp(title,{bold:1,sz:36,a:60}));
+  body.push(wp(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' · '+list.length+' question'+(list.length==1?'':'s'),{col:'666666',a:200}));
+  for(const c of Object.keys(byc).sort((a,b)=>a-b)){
+    body.push(wp(c==99?'Untagged':c+'. '+CH[c],{bold:1,sz:30,b:280,a:100}));
+    for(const it of byc[c].sort((a,b)=>sk(b.s)-sk(a.s))){
+      say('Building doc: '+(++done)+' of '+list.length+'...');
+      const x=Xg(it.id),s=stat(it.id);
+      body.push(wp([[sname(it)+' '+qlabel(it),1],[(s?'   scored '+s.e+'/'+s.t:'')+(x.tr?'   flagged tricky':''),0]],{sz:24,b:200,a:80}));
+      let im=null;try{im=await itemPng(it,x)}catch(e){}
+      if(im&&im.png){n++;const rid='rIdI'+n;media.push({name:'word/media/img'+n+'.png',data:im.png});rels.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${n}.png"/>`);
+        const cx=Math.min(6200000,im.w*9525),cy=Math.round(cx*im.h/im.w);body.push(wimg(rid,n,cx,cy));
+        if(im.hadStrokes&&!im.drew)body.push(wp('Your drawing on this question is saved on the site but could not be placed on this image.',{col:'888888',sz:18}))}
+      else if(!it.i){if(im&&im.stemText)body.push(wp(im.stemText));body.push(wp(ct(it.t||'')))}
+      else body.push(wp('The question image could not be loaded for this export.',{col:'888888',sz:18}));
+      if(x.ans)body.push(wp([['Your answer: ',1],[x.ans,0]]));
+      if(it.p==2)body.push(wp([['Correct answer: ',1],[it.a,0],[x.pick?'   (you picked '+x.pick+')':'',0]]));
+      else{body.push(wp('Mark scheme',{bold:1,b:60,a:40}));(it.rows||[]).forEach(r=>body.push(wp([[r[0]+' ('+r[2]+' mark'+(r[2]==1?'':'s')+'): ',1],[String(r[1]).replace(/\s*;\s*/g,'; ').trim(),0],[r[3]?'\nAlso: '+r[3]:'',0]],{a:60})))}
+      if(x.tx)body.push(wp([['My note: ',1],[x.tx,0]],{b:60}));
+      body.push(wp('',{a:120}));
+    }
+  }
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="700" w:footer="700" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const enc=new TextEncoder(),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files=[
+   {name:'[Content_Types].xml',data:enc.encode(H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')},
+   {name:'_rels/.rels',data:enc.encode(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')},
+   {name:'word/document.xml',data:enc.encode(doc)},
+   {name:'word/_rels/document.xml.rels',data:enc.encode(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rels.join('')+'</Relationships>')},
+   ...media];
+  const fn=title.replace(/[^\w .()-]+/g,'').trim().replace(/\s+/g,' ')||'Mistake log';
+  dlBlob(zipStore(files),fn+'.docx'); say('Done. Check your Downloads or the Files app.');
+}
+
+/* ---------- topics ---------- */
+function topics(){
+  let at=0,te=0,tt=0;Object.values(store.items).forEach(v=>{at++;te+=v.e;tt+=v.t});
+  const goal=P().goal||20, did=(P().daily||{})[today()]||0, last=P().last;
+  let h=`<div class="stats"><div class="stat"><b>${did}/${goal}</b><span class="mu">answered today</span></div><div class="stat"><b>${streak()}</b><span class="mu">day streak</span></div><div class="stat"><b>${tt?Math.round(te/tt*100)+'%':'–'}</b><span class="mu">overall score</span></div><div class="stat"><b>${logList().length}</b><span class="mu">in mistake log</span></div></div>`;
+  if(last&&last.ids){const rem=last.ids.filter((id,i)=>!(last.done||[]).includes(i)&&BY[id]);
+    if(rem.length)h+=`<div class="card"><div class="top"><span><b style="color:var(--fg)">${esc(last.title)}</b> · ${rem.length} of ${last.ids.length} left</span><span><button class="pri" id="cont">Continue where I left off</button> <button class="sm ghost" id="dcont">Dismiss</button></span></div></div>`}
+  h+='<h2>Topics</h2><div class="grid">';
+  for(let c=1;c<=24;c++){
+    const n={2:0,4:0,6:0};ALL.forEach(i=>{if(i.ch.includes(c))n[i.p]++});
+    const a=chAcc(c), ml=logList().filter(i=>i.ch.includes(c)).length;
+    h+=`<button class="tile" data-c="${c}">${ring(a)}<span><span class="t1">${c}. ${CH[c]}</span><br><span class="mu">P2 ${n[2]} · P4 ${n[4]} · P6 ${n[6]}${ml?` · ${ml} to review`:''}</span></span></button>`;
+  }
+  h+='</div>'; app.innerHTML=h;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>chapter(+b.dataset.c));
+  const ct_=$('#cont'); if(ct_){ct_.onclick=()=>{const rem=last.ids.filter((id,i)=>!(last.done||[]).includes(i)&&BY[id]).map(id=>BY[id]);start(rem,{title:last.title,resume:last})};$('#dcont').onclick=()=>{P().last=null;P().lastCleared=Date.now();save();topics()}}
+}
+function chapter(c){
+  tab='chapter'; window.scrollTo(0,0);
+  const a=chAcc(c), log=logList().filter(i=>i.ch.includes(c)), n={2:0,4:0,6:0};ALL.forEach(i=>{if(i.ch.includes(c))n[i.p]++});
+  app.innerHTML=`<button class="sm" id="bk">Back to topics</button><h2 style="margin-top:12px">${c}. ${CH[c]}</h2><div class="top"><span>P2 ${n[2]} · P4 ${n[4]} · P6 ${n[6]} questions${a==null?'':' · score '+Math.round(a*100)+'%'}</span></div>
+  <div class="row"><button class="pri" id="qz">Quiz me on this</button><button id="rv" ${NOTES[c]?'':'disabled'}>Revise notes</button><button id="rm" ${log.length?'':'disabled'}>Retest my ${log.length} mistakes</button><button id="xd" ${log.length?'':'disabled'}>Export log as doc</button></div><div class="mu" id="xm"></div>
+  <h2>Mistake log</h2><div id="lg">${logHTML(log)}</div>`;
+  $('#bk').onclick=()=>nav('topics'); $('#qz').onclick=()=>custom([c]); $('#rv').onclick=()=>revise(c);
+  $('#rm').onclick=()=>start(shuffle(log.slice()).slice(0,20),{title:CH[c]+' mistakes'});
+  $('#xd').onclick=()=>exportDoc(log,'Mistake log '+c+' '+CH[c],m=>$('#xm').textContent=m);
+  bindEntries($('#lg'),()=>{});
+}
+
+/* ---------- papers ---------- */
+function papers(){
+  const keys={};
+  ALL.forEach(i=>{const k=i.p+'|'+i.s+'|'+i.v;(keys[k]=keys[k]||[]).push(i)});
+  const list=Object.entries(keys).sort((a,b)=>sk(b[1][0].s)-sk(a[1][0].s)||a[0].localeCompare(b[0]));
+  app.innerHTML='<h2>Attempt a full paper</h2><div class="card"><div class="row"><label class="chk"><input type="checkbox" id="pex" checked> Exam mode: whole paper in order, no feedback, mark it yourself at the end</label><label class="chk"><input type="checkbox" id="ptm" checked> Timer (45 / 75 / 60 min for P2 / P4 / P6)</label></div></div><div class="row mu">Show:'+[2,4,6].map(p=>`<label class="chk"><input type="checkbox" class="pf" value="${p}" checked> Paper ${p}</label>`).join('')+'</div><div id="pl"></div>';
+  const draw=()=>{
+    const on=[...app.querySelectorAll('.pf:checked')].map(x=>+x.value);
+    $('#pl').innerHTML='<div class="grid">'+list.filter(([k,v])=>on.includes(v[0].p)).map(([k,v])=>{
+      const m=v.reduce((a,x)=>a+x.m,0), done=v.filter(x=>stat(x.id)).length;
+      return `<button class="tile" data-k="${k}"><span><span class="t1">${sname(v[0])}</span><br><span class="mu">${v.length} parts · ${m} marks${done?` · ${done} tried`:''}</span></span></button>`}).join('')+'</div>';
+    $('#pl').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      const v=keys[b.dataset.k].slice().sort((a,b)=>a.q-b.q||(a.pt||'').localeCompare(b.pt||'',undefined,{numeric:true}));
+      start(v,{title:sname(v[0]),paper:true,exam:$('#pex').checked,timer:$('#ptm').checked});
+    });
+  };
+  app.querySelectorAll('.pf').forEach(x=>x.onchange=draw);draw();
+}
+
+/* ---------- custom ---------- */
+function custom(pre){
+  const sel=pre||[]; const yrs=[...new Set(ALL.map(i=>yr(i.s)))].sort();
+  app.innerHTML=`<h2>Custom test</h2><div class="card">
+  <div class="row"><b>Papers</b>${[2,4,6].map(p=>`<label class="chk"><input type="checkbox" class="cp" value="${p}" ${p==2||p==4?'checked':''}> ${PN[p]}</label>`).join('')}</div>
+  <div class="row"><b>Topics</b><button class="sm" id="ca">All</button><button class="sm" id="cn">None</button></div>
+  <div class="row">${Object.keys(CH).map(c=>`<label class="chk"><input type="checkbox" class="cc" value="${c}" ${sel.includes(+c)?'checked':''}> ${c}. ${CH[c]}</label>`).join('')}</div>
+  <div class="row"><b>Size</b><label class="chk"><input type="radio" name="by" value="q" checked> Number of questions</label><label class="chk"><input type="radio" name="by" value="m"> Total marks</label>
+   <input type="number" id="cnum" min="1" max="200" value="15" style="width:90px"><span class="mu" id="cunit">questions</span></div>
+  <div class="row"><b>Years</b><select id="cyr">${yrs.map(y=>`<option value="${y}">${y}</option>`).join('')}</select><span class="mu">to</span><select id="cyt">${yrs.map(y=>`<option value="${y}" ${y==yrs[yrs.length-1]?'selected':''}>${y}</option>`).join('')}</select>
+   <b>Order</b><select id="cord"><option value="rand">Random</option><option value="new">Most recent first</option></select></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="cwk"> Only ones I got wrong or never tried</label><label class="chk"><input type="checkbox" id="clg"> Only my mistake log</label>
+   <label class="chk"><input type="checkbox" id="ctm"> Timer</label><label class="chk"><input type="checkbox" id="cmust"> Lock the site until I finish this test</label></div>
+  <div class="row"><button class="pri" id="go">Start test</button><span id="cnt" class="mu"></span></div></div>`;
+  if(!pre) app.querySelectorAll('.cc').forEach(x=>x.checked=true);
+  const pool=()=>{
+    const ps=[...app.querySelectorAll('.cp:checked')].map(x=>+x.value), cs=[...app.querySelectorAll('.cc:checked')].map(x=>+x.value);
+    let y=+$('#cyr').value, y2=+$('#cyt').value; if(y>y2)[y,y2]=[y2,y]; const wk=$('#cwk').checked, lg=$('#clg').checked;
+    return ALL.filter(i=>ps.includes(i.p)&&yr(i.s)>=y&&yr(i.s)<=y2&&i.ch.some(c=>cs.includes(c))&&(!wk||(!stat(i.id)||stat(i.id).e<stat(i.id).t*0.6))&&(!lg||inLog(i)));
+  };
+  const by=()=>app.querySelector('input[name=by]:checked').value;
+  const pick=p=>{
+    if($('#cord').value=='rand') p=shuffle(p.slice()); else p=p.slice().sort((a,b)=>sk(b.s)-sk(a.s));
+    const n=Math.max(1,+$('#cnum').value||10);
+    if(by()=='q')return p.slice(0,n);
+    const out=[];let tot=0;for(const it of p){if(tot>=n)break;if(tot+it.m<=n+1){out.push(it);tot+=it.m}}
+    return out.length?out:p.slice(0,1);
+  };
+  const upd=()=>{const pl=pool();const sel_=pick(pl);const mk=sel_.reduce((a,x)=>a+x.m,0);$('#cunit').textContent=by()=='q'?'questions':'marks';
+    $('#cnt').textContent=pl.length+' match. This test: about '+sel_.length+' questions, '+mk+' marks, '+Math.round(sel_.reduce((a,x)=>a+x.m*PERMARK[x.p],0))+' min'};
+  app.querySelectorAll('input,select').forEach(x=>x.onchange=upd);
+  $('#ca').onclick=()=>{app.querySelectorAll('.cc').forEach(x=>x.checked=true);upd()};
+  $('#cn').onclick=()=>{app.querySelectorAll('.cc').forEach(x=>x.checked=false);upd()};
+  upd();
+  $('#go').onclick=()=>{
+    const p=pick(pool()); if(!p.length)return;
+    const must=$('#cmust').checked;
+    if(must){P().must={ts:Date.now(),ids:p.map(i=>i.id),title:'Your must-do test',timer:$('#ctm').checked};save();hello()}
+    start(p,{title:must?'Your must-do test':'Custom test',timer:$('#ctm').checked,must});
+  };
+}
+
+/* ---------- grades, targets, expected grade ---------- */
+const GB=[['A*',80],['A',70],['B',60],['C',50],['D',40],['E',30],['F',20],['G',10]], PW={2:.3,4:.5,6:.2};
+const gradeOf=pc=>{for(const [g,m] of GB)if(pc>=m)return g;return 'U'};
+const tgtPc=t=>{if(!t)return null;if(/%$/.test(t))return +t.slice(0,-1);const m={'A*':80,'A':70,'B':60,'C':50}[t];return m==null?null:m};
+const runsOf=p=>(P().runs||[]).filter(r=>r.p==p&&r.t);
+const accOf=a=>{const t=a.reduce((s,x)=>s+x.t,0);return t?a.reduce((s,x)=>s+x.e,0)/t:null};
+function trendOf(p){const r=runsOf(p);if(r.length<4)return null;const k=Math.min(5,Math.floor(r.length/2));return {d:(accOf(r.slice(-k))-accOf(r.slice(-2*k,-k)))*100,k}}
+function expPaper(p){const f=finesse(p);if(!f)return null;const r=runsOf(p);return r.length>=3?accOf(r.slice(-5))*.7+f.acc*.3:f.acc}
+function expOverall(){let w=0,s=0,have=[];[2,4,6].forEach(p=>{const e=expPaper(p);if(e!=null){w+=PW[p];s+=PW[p]*e;have.push(p)}});return w?{pc:100*s/w,have}:null}
+const arrow=t=>t==null?'<span class="mu">not enough sessions yet</span>':(Math.abs(t.d)<1?'flat':(t.d>0?'<b style="color:#15803d">up '+t.d.toFixed(1)+' pts</b>':'<b style="color:#b91c1c">down '+Math.abs(t.d).toFixed(1)+' pts</b>'))+' <span class="mu">vs the '+t.k+' sessions before</span>';
+function targetHTML(){
+  const p=P(),T=tgtPc(p.target),ex=expOverall();
+  const runs=(p.runs||[]).filter(r=>r.t).slice(-8).reverse();
+  let h=`<div class="card"><div class="top"><b style="color:var(--fg)">Where you stand</b><span class="mu">Target: ${p.target?esc(p.target):'not set (Profile)'}</span></div>`;
+  if(!ex)return h+'<p class="mu">Finish a test and your expected grade shows up here.</p></div>';
+  const g=gradeOf(ex.pc),gap=T==null?null:T-ex.pc;
+  h+=`<div class="top"><span class="big" style="font-size:34px;color:var(--fg)">${ex.pc.toFixed(1)}%</span><span style="font-size:22px;font-weight:650;color:var(--fg)">Expected ${g}</span></div>`;
+  if(gap!=null)h+=`<div class="mu">${gap>0?gap.toFixed(1)+' points below your target of '+esc(p.target):'You are at or above your target of '+esc(p.target)}${p.target&&/%$/.test(p.target)&&gap>0?' (the percentage is the weighted marks you are getting, 100% is full marks)':''}.</div>`;
+  h+='<div class="mu" style="margin-top:6px">By paper (weighted 30% P2, 50% P4, 20% P6)</div><table>'+[2,4,6].map(q=>{const e=expPaper(q);return `<tr><td>${PN[q]}</td><td>${e==null?'<span class="mu">no attempts</span>':Math.round(e*100)+'% ('+gradeOf(e*100)+')'}</td><td>${e==null?'':arrow(trendOf(q))}</td></tr>`}).join('')+'</table>';
+  if(ex.have.length<3)h+=`<div class="mu">Based on ${ex.have.map(q=>'P'+q).join(' and ')} only so far.</div>`;
+  if(runs.length)h+='<div class="mu" style="margin-top:8px">Most recent sessions</div><table><tr><th>Date</th><th>Paper</th><th>Marks</th><th>Score</th><th>Grade</th></tr>'+runs.map(r=>{const pc=100*r.e/r.t;return `<tr><td>${new Date(r.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td>P${r.p}</td><td>${r.e}/${r.t}</td><td>${Math.round(pc)}%</td><td>${gradeOf(pc)}</td></tr>`}).join('')+'</table>';
+  h+=`<details class="mu"><summary>How the expected grade is worked out</summary><p>Each paper's figure is 70% your last 5 sessions and 30% your overall accuracy on that paper, once you have 3 or more sessions. Before that it is overall accuracy. The papers are combined using the Extended weights (P2 30%, P4 50%, P6 20%). Grade lines are approximate: A* 80%, A 70%, B 60%, C 50%, D 40%, E 30%. Cambridge moves its real boundaries every session, so treat the grade as a guide and the percentage as the real number.</p></details></div>`;
+  return h;
+}
+/* ---------- finesse ---------- */
+function finesse(p){
+  let e=0,t=0,n=0,slow=0,timed=0,slips=0,tricky=0;
+  D[p].forEach(it=>{const s=stat(it.id),x=Xg(it.id);if(!s)return;n++;e+=s.e;t+=s.t;if(x.nl)slips++;if(x.tr)tricky++;
+    if(x.sec){timed++;if(x.sec>it.m*PERMARK[p]*60*1.15)slow++}});
+  if(!n)return null;
+  const acc=t?e/t:0, pace=timed?1-slow/timed:null, prec=1-slips/n;
+  const score=Math.round(100*(pace==null?(acc*.65+prec*.35):(acc*.5+pace*.25+prec*.25)));
+  const runs=(P().runs||[]).filter(r=>r.p==p).slice(-6);
+  return {n,acc,pace,prec,slips,tricky,score,runs,timed};
+}
+function finesseHTML(){
+  return '<div class="grid">'+[2,4,6].map(p=>{const f=finesse(p);
+    if(!f)return `<div class="card"><b>${PN[p]}</b><p class="mu">No attempts yet.</p></div>`;
+    const bar=(l,v)=>v==null?`<div class="mu">${l}: no timing yet</div>`:`<div class="mu">${l} ${Math.round(v*100)}%</div><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div>`;
+    const spark=f.runs.length?`<div class="mu" style="margin-top:8px">Last ${f.runs.length} sessions</div><svg width="100%" height="34" viewBox="0 0 120 34" preserveAspectRatio="none">${f.runs.map((r,i)=>{const v=r.t?r.e/r.t:0,h=Math.max(2,v*30),w=120/6;return `<rect x="${i*w+3}" y="${32-h}" width="${w-6}" height="${h}" rx="2" fill="var(--ac)"/>`}).join('')}</svg>`:'';
+    return `<div class="card"><div class="top"><b style="color:var(--fg)">${PN[p]}</b><span class="big" style="font-size:28px;color:var(--fg)">${f.score}</span></div>${bar('Accuracy',f.acc)}${bar('Pace (within exam time per mark)',f.pace)}${bar('Precision (not losing marks to slips)',f.prec)}<div class="mu" style="margin-top:6px">${f.n} tried · ${f.slips} slips · ${f.tricky} tricky</div><div style="margin-top:6px">Expected grade <b>${gradeOf(expPaper(p)*100)}</b> <span class="mu">(${Math.round(expPaper(p)*100)}%)</span></div><div>Improvement: ${arrow(trendOf(p))}</div>${spark}</div>`}).join('')+'</div><details class="mu"><summary>How finesse is worked out</summary><p>Finesse is half accuracy, a quarter pace and a quarter precision. Pace is the share of questions you answered inside the exam time for their marks (1.1 min per mark in P2, 0.94 in P4, 1.5 in P6, with 15% slack). Precision drops each time you tag a miss as an accidental slip. Until you have timing data it is 65% accuracy and 35% precision. The expected grade and improvement lines come from your session history, see the Target tracker above for how they are worked out.</p></details>';
+}
+
+/* ---------- weak ---------- */
+function recurTopics(list){const byc={};list.forEach(it=>{const c=Math.min(...it.ch.concat([99]));if(c==99)return;const b=byc[c]||(byc[c]={n:0,m:0,rep:0,items:[]});b.n++;const m=missN(it);b.m+=m;if(m>1)b.rep++;b.items.push(it)});
+  return Object.entries(byc).map(([c,b])=>({c:+c,...b})).sort((a,b)=>b.m-a.m||b.n-a.n).slice(0,6)}
+function recurHTML(list){const r=recurTopics(list);if(!r.length)return '';
+  return '<div class="card"><b>Recurring topics</b><p class="mu">Where your mistakes keep coming from. Counts include repeated misses of the same question.</p><table><tr><th>Topic</th><th>In log</th><th>Missed in total</th><th>Missed 2+ times</th><th></th></tr>'+r.map(b=>`<tr><td>${b.c}. ${CH[b.c]}</td><td>${b.n}</td><td>${b.m}</td><td>${b.rep}</td><td><button class="sm" data-rt="${b.c}">Drill</button></td></tr>`).join('')+'</table></div>'}
+function weekHTML(){
+  const p=P(),now=Date.now(),wk=7*864e5,runs=p.runs||[];
+  const sum=a=>a.reduce((o,r)=>({n:o.n+r.n,e:o.e+r.e,t:o.t+r.t,sec:o.sec+r.sec}),{n:0,e:0,t:0,sec:0});
+  const tw=sum(runs.filter(r=>r.ts>now-wk)),lw=sum(runs.filter(r=>r.ts<=now-wk&&r.ts>now-2*wk));
+  const pc=o=>o.t?Math.round(o.e/o.t*100):null;
+  const d=[];for(let i=6;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const k=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');d.push([['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()],(p.daily||{})[k]||0])}
+  const mx=Math.max(1,...d.map(a=>a[1]));
+  const byc={};Object.entries(p.x||{}).forEach(([id,x])=>{const it=BY[id];if(!it)return;(x.h||[]).forEach(a=>{if(a[0]>now-wk)it.ch.forEach(c=>{const b=byc[c]||(byc[c]={e:0,t:0});b.e+=a[1];b.t+=a[2]})})});
+  const cs=Object.entries(byc).filter(([c,b])=>b.t>=4).map(([c,b])=>[+c,b.e/b.t,b.t]).sort((a,b)=>a[1]-b[1]);
+  const delta=(a,b)=>a==null||b==null?'':(a-b>0?` (+${a-b} on last week)`:a-b<0?` (${a-b} on last week)`:' (same as last week)');
+  let h='<h2>This week</h2><div class="card">';
+  if(!tw.n&&!d.some(a=>a[1]))return h+'<p class="mu">Nothing logged in the last 7 days. Do a test and it shows up here.</p></div>';
+  h+=`<div class="stats"><div class="stat"><b>${d.reduce((a,b)=>a+b[1],0)}</b><span class="mu">questions done</span></div><div class="stat"><b>${pc(tw)==null?'-':pc(tw)+'%'}</b><span class="mu">marks scored${delta(pc(tw),pc(lw))}</span></div><div class="stat"><b>${Math.round(tw.sec/60)}</b><span class="mu">minutes in timed runs</span></div></div>`;
+  h+='<div style="display:flex;gap:6px;align-items:flex-end;height:80px;margin:12px 0 4px">'+d.map(a=>`<div style="flex:1;text-align:center"><div style="height:${Math.round(a[1]/mx*56)}px;background:var(--ac,#1f6f66);border-radius:4px 4px 0 0;min-height:${a[1]?3:0}px"></div><div class="mu" style="font-size:11px">${a[1]||''}</div><div class="mu" style="font-size:11px">${a[0]}</div></div>`).join('')+'</div>';
+  if(cs.length){const f=cs.slice(0,3),g=cs.slice(-3).reverse().filter(x=>x[1]>=.6);
+    h+='<p><b>Weakest this week:</b> '+f.map(x=>`${x[0]}. ${esc(CH[x[0]])} (${Math.round(x[1]*100)}%)`).join(', ')+'</p>';
+    if(g.length)h+='<p><b>Strongest:</b> '+g.map(x=>`${x[0]}. ${esc(CH[x[0]])} (${Math.round(x[1]*100)}%)`).join(', ')+'</p>'}
+  else h+='<p class="mu">Topic breakdown appears once you have done at least 4 marks in a topic this week.</p>';
+  return h+'</div>'}
+function weak(){
+  const rows=[];
+  for(let c=1;c<=24;c++){let e=0,t=0,n=0;ALL.forEach(it=>{if(it.ch.includes(c)){const s=store.items[it.id];if(s){e+=s.e;t+=s.t;n++}}});if(t)rows.push([c,e/t,n,t])}
+  rows.sort((a,b)=>a[1]-b[1]);
+  const fl={p:0,tr:false};
+  let h=weekHTML()+'<h2>Target tracker</h2>'+targetHTML()+'<h2>Finesse tracker</h2>'+finesseHTML()+'<h2>Weak topics</h2>';
+  if(!rows.length)h+='<p class="mu">Nothing yet. Finish a test and your results by topic show up here.</p>';
+  else h+='<table><tr><th>Topic</th><th>Score</th><th>Tried</th><th></th></tr>'+rows.map(([c,a,n])=>`<tr><td>${c}. ${CH[c]}</td><td><div class="bar"><i style="width:${Math.round(a*100)}%"></i></div>${Math.round(a*100)}%</td><td>${n}</td><td><button class="sm" data-c="${c}">Retest</button></td></tr>`).join('')+'</table>';
+  h+=`<h2>Mistake log</h2><div id="rt"></div><div class="row"><b>Sort</b><select id="lsort"><option value="topic">By topic (syllabus order)</option><option value="rep">Most repeated first</option><option value="rtop">Recurring topics first</option><option value="new">Newest first</option></select></div><div class="row"><b>Show</b>${['all',2,4,6].map(p=>`<label class="chk"><input type="radio" name="lp" value="${p}" ${p=='all'?'checked':''}> ${p=='all'?'All papers':'Paper '+p}</label>`).join('')}<label class="chk"><input type="checkbox" id="ltr"> Tricky only</label></div>
+  <div class="row"><button class="pri" id="rw">Retest these</button><button id="cp">Copy as notes</button><button id="xd">Export as doc</button><span id="cpm" class="mu"></span></div><div id="lg"></div>
+  <h2>Removed from the log</h2><div id="rmv"></div>
+  <div class="row"><button class="sm ghost" id="rs">Reset saved progress</button></div>`;
+  app.innerHTML=h;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    const c=+b.dataset.c; const p=shuffle(ALL.filter(i=>i.ch.includes(c)&&(!stat(i.id)||stat(i.id).e<stat(i.id).t*0.6)));
+    if(!p.length)return; start(p.slice(0,15),{title:CH[c]+' retest'});
+  });
+  const cur=()=>{const p=app.querySelector('input[name=lp]:checked').value,tr=$('#ltr').checked;return logList().filter(i=>(p=='all'||i.p==+p)&&(!tr||Xg(i.id).tr))};
+  const draw=()=>{const l=cur();$('#rt').innerHTML=recurHTML(l);$('#rt').querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{const c=+b.dataset.rt;const pool=shuffle(ALL.filter(i=>i.ch.includes(c)&&(l.includes(i)||!stat(i.id)||stat(i.id).e<stat(i.id).t*0.6)));if(pool.length)start(pool.slice(0,20),{title:CH[c]+' recurring mistakes'})});$('#lg').innerHTML=logHTML(l,null,$('#lsort').value);bindEntries($('#lg'),()=>{});$('#rw').disabled=!l.length;
+    const rm=ALL.filter(i=>Xg(i.id).nl);$('#rmv').innerHTML=rm.length?rm.map(i=>`<div class="entry"><div class="head"><span class="src">${esc(sname(i))} ${qlabel(i)}</span><button class="sm" data-u="${i.id}">Put back</button></div></div>`).join(''):'<p class="mu">Nothing removed.</p>';
+    $('#rmv').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const x=X(b.dataset.u);x.nl=0;x.ts=Date.now();save();draw()})};
+  app.querySelectorAll('input[name=lp],#ltr,#lsort').forEach(x=>x.onchange=draw); draw();
+  $('#rw').onclick=()=>{const l=cur();if(l.length)start(shuffle(l.slice()).slice(0,25),{title:'Mistake retest'})};
+  $('#xd').onclick=()=>exportDoc(cur(),'Mistake log',m=>$('#cpm').textContent=m);
+  $('#cp').onclick=async()=>{const t=logText(cur());try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Copied.'}catch(e){$('#cpm').textContent='Could not copy on this browser.'}};
+  $('#rs').onclick=()=>{if($('#rs').dataset.s){store.items={};save();weak()}else{$('#rs').dataset.s=1;$('#rs').textContent='Click again to confirm'}};
+}
+
+/* ---------- revise ---------- */
+function bold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function rvKey(c,b){return c+'|'+b.ref+'|'+(b.syl||'').slice(0,24)}
+function blockHTML(b,c){
+  if(b.pts)return `${b.h?`<h3>${esc(b.h)}</h3>`:''}${b.src?`<div class="src">${esc(b.src)}</div>`:''}<ul>${b.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${(b.img||[]).map(u=>`<img src="${u}" alt="diagram">`).join('')}`;
+  const lv=b.lvl==='S'?'Supplement':b.lvl==='C'?'Core':b.lvl;
+  const k=rvKey(c,b), st=((P().rv||{})[k]||{}).s;
+  const qids=(b.qs||[]).map(q=>q.fid||('4-'+q.id)).join(',');
+  const prac=b.lvl==='Practical';
+  return `<div class="pt" data-k="${esc(k)}"><div class="syl"><span class="ref">${esc(b.ref)}</span> <span class="lv ${b.lvl==='S'?'sup':prac?'pr':''}">${esc(lv)}</span><div>${esc(b.syl)}</div>${b.sp?`<div class="sp">${esc(b.sp)}</div>`:''}</div>`+
+   (b.ex?`<div class="ex">${bold(b.ex)}</div>`:'')+
+   (b.svg||[]).map(v=>`<div class="dg">${v}</div>`).join('')+
+   (b.qs||[]).map(q=>{const fig=prac||/^\(Figure/.test(q.q);const fid=q.fid||('4-'+q.id);return `<div class="pq"><div class="src">${esc(q.src)}</div><div class="qt">${esc(fig?(prac?'Practical question':'Figure or table question'):q.q)}</div><button class="sm ghost" data-qid="${esc(fid)}" ${fig?'data-auto="1"':''}>${fig?'Hide the original question':'Show the original question'}</button><div class="qo"></div><div class="mu" style="margin-top:6px">Mark scheme</div><ul class="ms">${q.ms.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`}).join('')+
+   `<div class="row2">${qids?`<button class="sm" data-qz="${esc(qids)}">Quiz me on this point</button>`:''}<button class="sm tk g ${st==='g'?'on':''}" data-t="g">Got it</button><button class="sm tk rv ${st==='r'?'on rv':''}" data-t="r">Revisit</button></div></div>`;
+}
+
+let RV='n';try{RV=localStorage.getItem('physquiz.rview')||'n'}catch(e){}
+function kwList(b){
+  const m=new Map();let order=0;
+  (b.qs||[]).forEach(q=>{const seen=new Set();(q.ms||[]).forEach(raw=>{
+    let line=String(raw).replace(/\s+/g,' ').trim();
+    if(line.length<4||line.length>220)return;
+    if(/^(any\s+\w+\s+(from|of)|avp|owtte|ecf|max\b|mark\b|note\b|ignore|reject|allow|accept|do not|not\s)/i.test(line))return;
+    if(/^[\d\s().]+$/.test(line))return;
+    line.split(/\s+\/\s+|\s*;\s*/).forEach(t=>{
+      t=t.replace(/^[\s(]*which\)\s*/i,'').replace(/^\d+\s+(?=\D)/,'').replace(/\s+(AW|ORA|ecf|OWTTE)\s*$/i,'').replace(/[\s\/:;,]+$/,'').replace(/^[\s\/,]+/,'').trim();
+      if(/^\(.*\)$/.test(t))t=t.slice(1,-1);
+      if((t.match(/\(/g)||[]).length!==(t.match(/\)/g)||[]).length)t=t.replace(/[()]/g,'');
+      t=t.replace(/[\s,)(]+$/,'').replace(/^[\s,)(]+/,'');
+      if(t.length<3||/^(avp|aw|ora|ecf)$/i.test(t)||/^\w+, \w+$/.test(t))return;
+      if(/\b(the|and|a|an|to|of|is|are|for|in|that|by|with)\s*,|,\s*(is|are|and|the|to|for)\b/i.test(t)||/^(in|the|and|of|to|for|is|are|it|they)\s/i.test(t)||/\b(the|and|of|to|is|a)$/i.test(t))return;
+      const k=t.toLowerCase().replace(/[^a-z0-9]+/g,'');if(!k||seen.has(k))return;seen.add(k);
+      const e=m.get(k);if(e)e.n++;else m.set(k,{t,n:1,o:order++})})})});
+  return [...m.values()].filter(e=>e.n>1||e.t.split(' ').length>1).sort((a,b)=>b.n-a.n||a.o-b.o).slice(0,12);
+}
+const KWON=false;
+function nbold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,(m,x)=>/[=÷×]/.test(x)?'<b class="fm">'+x+'</b>':'<b>'+x+'</b>')}
+function spClean(t){return String(t||'').replace(/\b([tsp]) (he|hat|hese|here|ome|ince)\b/g,'$1$2').split(/\s*•\s*/).map(x=>x.trim()).filter(x=>x.length>3)}
+function noteItem(x){
+  const sup=/^(\(?supplement\)?|supplement)\s*[:\-]?\s*/i.test(x);
+  if(sup)x=x.replace(/^(\(?supplement\)?|supplement)\s*[:\-]?\s*/i,'');
+  const df=/^\*\*[^*]{2,60}\*\*\s*(\([^)]{0,40}\)\s*)?(=|is |are |means )/.test(x);
+  let parts=[x];
+  if(x.length>150&&x.includes('; ')){const p=x.split('; ');parts=[p[0]].concat(p.slice(1))}
+  const cls=(df?'df ':'')+(sup?'su ':'');
+  const main=`<span>${sup?'<i class="sb">Supplement</i>':''}${nbold(parts[0])}</span>`;
+  const sub=parts.length>1?`<ul class="nsub">${parts.slice(1).map(p=>`<li>${nbold(p)}</li>`).join('')}</ul>`:'';
+  return `<li class="${cls}">${main}${sub}</li>`}
+function noteHTML(b,c){
+  if(b.pts)return blockHTML(b,c);
+  const lv=b.lvl==='S'?'Supplement':b.lvl==='C'?'Core':b.lvl;
+  const k=rvKey(c,b), st=((P().rv||{})[k]||{}).s, prac=b.lvl==='Practical';
+  const qids=(b.qs||[]).map(q=>q.fid||('4-'+q.id)).join(',');
+  const lines=(b.ex||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const sents=[].concat(...lines.map(l=>l.replace(/([.!?])\s+(?=[A-Z*])/g,'$1\u0001').split('\u0001').map(x=>x.trim()).filter(Boolean)));
+  const kw=typeof kwList==='function'?KWON?kwList(b):[]:[];
+  const terms=[];(b.ex||'').replace(/\*\*(.+?)\*\*/g,(m,x)=>{x=x.trim().replace(/[.:,;]+$/,'');if(x.length>1&&x.length<=38&&!/[=÷×]/.test(x)&&!/^(experiment|example|supplement|note|core|method|aim|uses|use)$/i.test(x)&&!terms.some(t=>t.toLowerCase()===x.toLowerCase()))terms.push(x)});
+  const sp=spClean(b.sp);
+  const head=prac?`<div class="nh"><span class="lv pr">Practical</span></div><h4>${esc(b.ref)}</h4><p class="np">${esc(b.syl)}</p>`
+    :`<div class="nh"><span class="ref">${esc(b.ref)}</span><span class="lv ${b.lvl==='S'?'sup':''}">${esc(lv)}</span></div><h4>${esc(b.syl)}</h4>`;
+  return `<div class="pt nt" data-k="${esc(k)}">${head}`+
+   (sp.length?`<details class="nsp"><summary>Syllabus wording</summary><ul>${sp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'')+
+   (sents.length?`<ul class="nbul">${sents.map(noteItem).join('')}</ul>`:'')+
+   (terms.length>=2?`<div class="ntm"><span class="nk">Key terms</span>${terms.slice(0,14).map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:'')+
+   (b.svg||[]).map(v=>`<div class="dg">${v}</div>`).join('')+
+   (b.we||[]).map(w=>`<div class="we"><div class="nk">Worked example</div><p class="weq">${nbold(w.q)}</p><ol>${w.steps.map(x=>`<li>${nbold(x)}</li>`).join('')}</ol><p class="wea">${nbold(w.a)}</p></div>`).join('')+
+   (kw.length?`<div class="nkw"><div class="nk">Mark scheme keywords${(b.qs||[]).length>1?' (the number shows how many past papers use it)':''}</div><ul>${kw.map(e=>`<li>${esc(e.t)}${e.n>1?`<span class="ct">x${e.n}</span>`:''}</li>`).join('')}</ul></div>`:'')+
+   `<div class="row2">${qids?`<button class="sm" data-qz="${esc(qids)}">Quiz me on this point</button>`:''}<button class="sm tk g ${st==='g'?'on':''}" data-t="g">Got it</button><button class="sm tk rv ${st==='r'?'on rv':''}" data-t="r">Revisit</button></div></div>`;
+}
+function rvStats(c){const rv=P().rv||{};let g=0,r=0,n=0;(NOTES[c]||[]).forEach(s=>s.blocks.forEach(b=>{if(b.pts)return;n++;const v=(rv[rvKey(c,b)]||{}).s;if(v==='g')g++;else if(v==='r')r++}));return {g,r,n}}
+function cnt(c,p){return ALL.filter(i=>i.p==p&&i.ch.includes(c)).length}
+const FORM=[[1, "Resultant of two perpendicular vectors", "R² = a² + b²", "same as a, b", "S"], [2, "Speed", "v = s ÷ t", "m/s", "C"], [2, "Average speed", "total distance ÷ total time", "m/s", "C"], [2, "Acceleration", "a = Δv ÷ Δt", "m/s²", "S"], [2, "Distance from a speed–time graph", "area under the graph", "m", "C"], [2, "Acceleration from a speed–time graph", "gradient", "m/s²", "S"], [3, "Weight", "W = mg", "N (g = 10 N/kg, or 9.8)", "C"], [4, "Density", "ρ = m ÷ V", "kg/m³ or g/cm³", "C"], [5, "Hooke's law / spring constant", "F = kx", "N, N/m, m", "S"], [5, "Newton's second law", "F = ma", "N, kg, m/s²", "S"], [5, "Moment of a force", "moment = F × d (perpendicular to pivot)", "N m", "C"], [5, "Principle of moments", "clockwise moments = anticlockwise moments", "N m", "C"], [6, "Momentum", "p = mv", "kg m/s", "S"], [6, "Impulse", "FΔt = Δ(mv)", "N s", "S"], [6, "Force as rate of change of momentum", "F = Δp ÷ Δt", "N", "S"], [7, "Kinetic energy", "Eₖ = ½mv²", "J", "S"], [7, "Change in gravitational potential energy", "ΔEₚ = mgΔh", "J", "S"], [7, "Work done", "W = Fd = ΔE", "J", "C"], [7, "Power", "P = W ÷ t = ΔE ÷ t", "W", "C"], [7, "Efficiency", "(useful output ÷ total input) × 100%", "%, energy or power", "S"], [8, "Pressure", "p = F ÷ A", "Pa = N/m²", "C"], [8, "Pressure change in a liquid", "Δp = ρgΔh", "Pa", "S"], [9, "Boyle's law (fixed mass, constant T)", "p₁V₁ = p₂V₂", "same units each side", "S"], [9, "Kelvin temperature", "T = θ + 273", "K, °C", "C"], [10, "Specific heat capacity", "ΔE = mcΔθ", "J, kg, J/(kg °C), °C", "S"], [12, "Wave speed", "v = fλ", "m/s, Hz, m", "C"], [12, "Frequency and period", "f = 1 ÷ T", "Hz, s", "C"], [13, "Law of reflection", "angle of incidence = angle of reflection", "degrees (from the normal)", "C"], [13, "Refractive index", "n = sin i ÷ sin r", "no unit", "S"], [13, "Critical angle", "sin c = 1 ÷ n", "no unit", "S"], [14, "Speed of EM waves in a vacuum", "c = 3.0 × 10⁸ m/s", "m/s", "C"], [15, "Speed of sound in air", "≈ 330 to 350 m/s", "m/s", "C"], [15, "Echo", "speed = 2 × distance ÷ time", "m/s", "C"], [17, "Charge", "Q = It", "C, A, s", "S"], [17, "p.d. or e.m.f.", "V = W ÷ Q", "V = J/C", "S"], [17, "Resistance", "R = V ÷ I", "Ω, V, A", "C"], [17, "Electrical power", "P = IV (= I²R = V²÷R)", "W", "C"], [17, "Electrical energy", "E = IVt", "J", "C"], [17, "Cost of electricity", "kW h × price per kW h", "kW h = kW × hours", "C"], [18, "Resistors in series", "R = R₁ + R₂", "Ω", "C"], [18, "Two resistors in parallel", "1÷R = 1÷R₁ + 1÷R₂ (R = R₁R₂ ÷ (R₁+R₂))", "Ω", "S"], [18, "Potential divider", "V₁ ÷ V₂ = R₁ ÷ R₂", "V, Ω", "S"], [19, "Fuse rating", "I = P ÷ V; choose the next fuse above this", "A", "C"], [20, "Transformer (turns)", "Vₛ ÷ Vₚ = Nₛ ÷ Nₚ", "V, number of turns", "C"], [20, "Transformer (100% efficient)", "IₚVₚ = IₛVₛ", "W", "S"], [20, "Cable power loss", "P = I²R", "W", "S"], [21, "Neutrons in a nucleus", "N = A − Z", "A = nucleon number, Z = proton number", "C"], [22, "Half-life", "count rate halves each half-life", "s, days, years", "C"], [22, "Corrected count rate", "measured − background", "counts/s", "S"], [23, "Orbital speed", "v = 2πr ÷ T", "m/s, m, s", "S"], [23, "Light travel time", "t = d ÷ c", "s", "C"], [24, "Hubble constant", "H₀ = v ÷ d ≈ 2.2 × 10⁻¹⁸ /s", "per second", "S"], [24, "Age of the Universe", "≈ 1 ÷ H₀", "s", "S"], [24, "Light-year", "≈ 9.5 × 10¹⁵ m", "m", "S"], [24, "Recession speed", "v = (Δλ ÷ λ) × c", "m/s", "S"]];
+
+const FCONST=[['g (gravitational field strength, Earth)','10 N/kg (9.8 if the question says so)'],['Speed of light and all EM waves in a vacuum','3.0 × 10⁸ m/s'],['Speed of sound in air','330 to 350 m/s'],['Density of water','1000 kg/m³ = 1.0 g/cm³'],['Specific heat capacity of water','4200 J/(kg °C)'],['Absolute zero','0 K = −273 °C'],['Hubble constant H₀','2.2 × 10⁻¹⁸ per second'],['1 light-year','9.5 × 10¹⁵ m'],['1 kW h','3.6 × 10⁶ J'],['Prefixes','k = 10³, M = 10⁶, G = 10⁹, m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹'],['Unit conversions','1 cm³ = 10⁻⁶ m³; 1 g/cm³ = 1000 kg/m³; 1 km/h = 1/3.6 m/s']];
+function formulas(mode){
+  window.scrollTo(0,0);
+  let fd={};try{fd=JSON.parse(localStorage.getItem('physquiz.fd')||'{}')}catch(e){}
+  const saveFd=()=>{try{localStorage.setItem('physquiz.fd',JSON.stringify(fd))}catch(e){}};
+  if(mode==='drill'){
+    const pool=[];FORM.forEach((f,i)=>{const w=1+3*((fd[i]||{}).again||0)-Math.min(2,((fd[i]||{}).ok||0));for(let k=0;k<Math.max(1,w);k++)pool.push(i)});
+    let cur=pool[Math.floor(Math.random()*pool.length)];
+    const show=()=>{const f=FORM[cur];
+      app.innerHTML=`<button class="sm" id="bk">Back</button><h2>Formula drill</h2><p class="mu">Say or write the equation, then reveal it. Ones you get wrong come up more often.</p><div class="card"><div class="mu">${esc(CH[f[0]])} · ${f[4]==='S'?'Supplement':'Core'}</div><h3 style="margin:6px 0">${esc(f[1])}</h3><div id="fa" style="display:none"><p style="font-size:20px;margin:8px 0"><b>${esc(f[2])}</b></p><p class="mu">Units: ${esc(f[3])}</p></div><div class="row"><button class="pri" id="rv2">Reveal</button><button id="ok" style="display:none">Knew it</button><button id="ag" style="display:none">Missed it</button></div></div>`;
+      $('#bk').onclick=()=>revise();
+      $('#rv2').onclick=()=>{$('#fa').style.display='block';$('#rv2').style.display='none';$('#ok').style.display='';$('#ag').style.display=''};
+      const next=r=>{const e=fd[cur]||(fd[cur]={ok:0,again:0});if(r)e.ok++;else e.again++;saveFd();formulas('drill')};
+      $('#ok').onclick=()=>next(1);$('#ag').onclick=()=>next(0)};
+    show();return;
+  }
+  const groups={};FORM.forEach((f,i)=>{(groups[f[0]]=groups[f[0]]||[]).push(f)});
+  app.innerHTML=`<button class="sm" id="bk">Back</button><h2>Formula sheet</h2><p class="mu">Every equation in the 0625 syllabus, by chapter. Supplement items are marked S.</p><div class="row"><button class="pri" id="fdr">Drill me on these</button></div>`+
+  Object.keys(groups).map(c=>`<h3 style="margin:18px 0 6px">${c}. ${esc(CH[c])}</h3><div class="card" style="padding:6px 12px">`+groups[c].map(f=>`<div style="display:grid;grid-template-columns:1.2fr 1.5fr .9fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd,#e5e5e5)"><div>${esc(f[1])}${f[4]==='S'?' <span class="lv sup">S</span>':''}</div><div><b>${esc(f[2])}</b></div><div class="mu" style="font-size:12.5px">${esc(f[3])}</div></div>`).join('')+'</div>').join('')+
+  `<h3 style="margin:18px 0 6px">Constants, prefixes and conversions</h3><div class="card" style="padding:6px 12px">`+FCONST.map(r=>`<div style="display:grid;grid-template-columns:1.4fr 2fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd,#e5e5e5)"><div>${esc(r[0])}</div><div><b>${esc(r[1])}</b></div></div>`).join('')+'</div>';
+  $('#bk').onclick=()=>revise();$('#fdr').onclick=()=>formulas('drill');
+}
+const P6G={"intro":["**Paper 6 (Alternative to Practical)**: 1 hour, 40 marks, tests only AO3 (experimental skills). You do not do experiments. You work from diagrams, tables, graphs and descriptions. Past papers usually have **4 questions** worth about 7 to 11 marks each: typically measurements and a table, a graph with a gradient or conclusion, a circuit or optics question, and a **plan an experiment** question.","Syllabus contexts: measuring length, volume, force, time and small distances; derived quantities (extension per unit load, resistance, acceleration, density); relationships between two variables (e.g. p.d. and wire length); heating and cooling; springs and balances; timing oscillations; electric circuits; optics with pins, mirrors, prisms, lenses and blocks.","Use the **Skills** tab for how to answer each question type with the wording that earns marks. Use the **Experiment bank** for the standard experiments with variables, method, expected result and likely errors. Each experiment links to real Paper 6 questions for that chapter."],"skills":[{"t":"Plan an experiment (use this frame)","ask":"'Plan an experiment to investigate how X depends on Y.' Normally the last question, 7 or so marks.","how":["**Aim**: one line: 'To investigate how the **DV** changes when the **IV** changes.'","**Apparatus**: only what the question gives plus basics (ruler, protractor, balance, stopwatch, thermometer). Name each item once. Add any extra the plan really needs.","**Method** as numbered steps with the variables inside the steps:","1. Set up the apparatus (describe or sketch a labelled diagram).","2. **Change the independent variable (IV)**: 'vary the length from 20 to 100 cm in steps of 20 cm' (at least 5 values).","3. **Measure the dependent variable (DV)** with the named instrument and unit.","4. **Keep constant** (control): name at least 2 and say how (same mass, same starting temperature, same room).","5. **Repeat** each reading and take the **average**.","6. **Precaution** to improve accuracy: view the scale perpendicularly, stir before reading, wait until the reading stops changing, measure many oscillations, view the bases of the pins.","**Results table**: columns for IV with unit, DV (readings 1, 2, average) with units.","**Graph and conclusion**: 'Plot a graph of DV (y) against IV (x). If a straight line through the origin, DV is directly proportional to IV. A straight line with a negative gradient shows ...'. Say what the trend would show."],"ms":["MP1 independent variable and values","MP2 dependent variable measured","MP3 apparatus / measuring instrument","MP4 control variable (two named)","MP5 results table with units","repeat and average","MP7 additional point: precaution, safety, graph to plot"],"bad":["Naming the apparatus but not how the DV is measured.","Not saying what is kept constant.","Only 2 or 3 IV values (need at least 5).","'Take readings' without repeats or averages.","Table without units."]},{"t":"Tables","ask":"'Complete the table', 'Record the readings in a table'.","how":["Headings: **quantity / unit**, e.g. 'length / cm', 'time / s', 'I / A'. **Units only in headings**, not in the numbers.","IV in the first column, then DV readings, then means or calculated values.","Same **number of decimal places** within a column, matching the precision of the instrument (ruler to the nearest mm gives 1 d.p. in cm; a stopwatch to 0.01 s gives 2 d.p., but a human timing is only reliable to about 0.1 s).","Calculated values (e.g. resistance, speed, T²) to **2 or 3 significant figures**, consistent throughout.","Always include a **zero** where it is a true reading: 5.0 not 5.","Rows for each test run in order (IV increasing)."],"ms":["columns with quantity and unit, units in headings only","all raw readings correct","consistent decimal places","calculated values to 2 or 3 significant figures"],"bad":["'s' written in each cell.","Mixed decimals.","Giving 5 significant figures from a calculator."]},{"t":"Graphs","ask":"'Plot a graph', 'Draw the best-fit line', 'Determine the gradient'.","how":["**Axes**: IV on the x-axis, DV on the y-axis. Label each with **quantity and unit** (e.g. extension / cm).","**Scale**: simple (1, 2, 5 or 10 per large square), data occupies **at least half the grid** in both directions. Include the origin only if needed (straight line through the origin).","**Plot** every point accurately to within **½ small square** with a sharp pencil (a small cross or dot in a circle).","**Line**: a **thin, continuous best-fit line** with a sharp pencil, with points balanced above and below. Straight line for proportional or linear data; smooth curve otherwise. No dot to dot, no thick line.","**Gradient**: draw a **large triangle** with the hypotenuse more than half the length of the line, **read the coordinates from the line** (not from table points), show the working **Δy ÷ Δx** on the graph and give the **unit** (e.g. N/cm).","**Intercept**: read where the line meets an axis (extrapolate if needed).","A graph passing through the origin = **directly proportional**. A straight line not through the origin = linear, not proportional.","If the question gives **graph paper**, use the whole page for the scales."],"ms":["axes labelled with quantity and unit, right way round","suitable scales (plots occupy at least ½ of the grid)","all plots correct to ½ small square","well-judged, thin line","triangle method clearly shown on the graph","gradient correct with unit"],"bad":["Triangle too small.","Using table points for the gradient instead of the line.","Missing units on the gradient.","Axes swapped."]},{"t":"Taking readings","ask":"'Read the value', 'Describe how to measure ... accurately', 'State one precaution'.","how":["**Ruler**: eye **perpendicular** to the scale (avoid **parallax**), check the **zero** of the ruler, read to the nearest mm. For a small object measure many together (e.g. 20 pages) and divide.","**Measuring cylinder**: bottom of the meniscus at eye level, read to the nearest division (half division if you can).","**Thermometer**: stir, wait until the reading is steady, bulb not touching the beaker, eye level, nearest division.","**Stopwatch**: time **20 oscillations** and divide by 20 to get the period (reduces reaction time error). Start and stop when the pendulum passes the centre, use a fiducial (fixed) marker.","**Balance**: zero before use, correct for the container.","**Meter (ammeter, voltmeter)**: look straight on, read to half a division, take care of the **scale multiplier** and check for a **zero error** (add or subtract it). Ammeter in **series**, voltmeter in **parallel**.","**Digital**: write all digits displayed.","**Estimates**: 'about 1.5 m' needs a unit and sensible magnitude.","**Zero error**: read the instrument when nothing is measured; subtract the error from all readings."],"ms":["view scale perpendicularly / line of sight perpendicular","avoid parallax","stir before reading","wait until the reading stops (rising)","repeat each measurement and take an average","measure to nearest mm"],"bad":["'Read it carefully'.","Starting the stopwatch at the wrong point of the oscillation.","Forgetting the unit or the zero error."]},{"t":"Calculations and significant figures","ask":"'Calculate the average', 'Calculate the resistance', 'Give your answer to 2 or 3 significant figures'.","how":["Write the **equation**, **substitute** with units, then give the **answer with unit**.","**Do not round until the end**. Give **2 or 3 significant figures**, and use the same number in the whole column.","**Average** = sum of readings ÷ number of readings (ignore anomalies and say so).","For derived quantities: speed = distance ÷ time, density = mass ÷ volume, R = V ÷ I, T = time for N oscillations ÷ N, extension = length − original length.","**Convert units** first (cm to m, min to s, g to kg) when the equation needs SI units.","Standard form for very large or small numbers (3.0 × 10⁸)."],"ms":["calculation correct","2 or 3 significant figures","unit correct"],"bad":["Answers like 3.333333.","Mixing cm and m.","No unit."]},{"t":"Conclusions and 'within experimental accuracy'","ask":"'State whether the results support the hypothesis' and 'Justify your statement with reference to the results'.","how":["Start with a clear **statement matching the results**: 'DV increases as IV increases' or 'the ratio y ÷ x is constant, so y is directly proportional to x'.","**Support with figures** from the table or graph (quote two values with units).","For proportionality: calculate the **ratio** DV ÷ IV for at least two values. If they are nearly equal, say **equal within the limits of experimental accuracy**. Quote the two values.","If the question gives a criterion (e.g. within 10 %), use it. If the values differ by more than the criterion, say the relationship **is not** supported.","State whether a prediction is correct **and why**.","Add a short **explanation** with physics (e.g. heat is lost by conduction, resistance depends on length) only if asked."],"ms":["statement matching the results","values used in a calculation to justify the statement","within limits of experimental accuracy"],"bad":["Saying 'yes' without numbers.","Describing without answering what the question asked.","Rounding the ratios so much that they look the same."]},{"t":"Anomalies, reliability and evaluation","ask":"'Identify any anomalous result', 'Suggest how to improve the reliability', 'Suggest two sources of error and how to reduce them'.","how":["**Anomaly**: a result that does not fit the pattern (a point far from the best-fit line, one timing very different). Circle it, say why, and **repeat** it or leave it out of the average.","**More reliable**: **repeat and average**, use a **wider range**, take more readings (5 or more).","Error and improvement pairs (each worth a mark):","Reaction time when timing: use **light gates** or a **video with slow motion**, time **more oscillations**.","Parallax / reading the scale: use a **set square or ruler at right angles**, view perpendicularly, or use a **digital** instrument.","Heat lost to the surroundings: **insulate** (lid, lagging, polystyrene), repeat quickly.","Water not mixed: **stir** before reading.","Wire heating up (resistance): **switch off between readings**, use a **small current**.","Judging the sharp image or ray: move **slowly**, use a **darkened room**, repeat and average.","Pins not in a line or thick lines: use a **sharp pencil**, pins far apart (5 cm or more), view the **bases of the pins**.","Starting point of oscillations: use a **fiducial marker** at the centre.","Suggest improvements that are **specific** to the apparatus."],"ms":["suitable source of inaccuracy","improvement matching the error","repeat and take average","identify anomalous point"],"bad":["'Human error' with no detail.","'Do it more carefully'.","An improvement that does not address the error."]},{"t":"Electric circuits","ask":"'Draw a circuit diagram', 'Complete the circuit', 'Read the meters', 'Calculate the resistance'.","how":["Draw with a **sharp pencil and ruler**, standard symbols: cell/battery, switch, resistor, variable resistor (rectangle with a strike-through arrow), lamp, ammeter (A in a circle), voltmeter (V in a circle), fuse, diode.","**Ammeter in series** (in the same loop as the component). **Voltmeter in parallel** (across the component only).","Complete circuit with **no gaps**, joins only at junction dots.","**Resistance R = V ÷ I** (use the meter readings; take the mean of several).","For a wire: repeat for different lengths; **switch off between readings** so the wire does not heat.","Read analogue meters from straight on; check the **scale multiplier** and **zero error**.","For I–V: change the current with a variable resistor or potential divider; a **filament lamp** curve flattens because its resistance rises with temperature; a **resistor** gives a straight line through the origin."],"ms":["correct symbol for variable resistor","ammeter in series","voltmeter in parallel","switch off between readings","resistance calculated using V ÷ I"],"bad":["Voltmeter in series.","Circuit not closed.","Drawing the symbols freehand."]},{"t":"Optics (pins, blocks, lenses)","ask":"'Draw the ray', 'Measure the angle', 'Find the focal length', 'Describe how to find the image position'.","how":["**Pin method**: place two pins in line with the object, view from the other side and place two more pins so all four **appear in a straight line** when viewed along the line, looking at the **bases of the pins** (not the tops).","Pins at least **5 cm apart** (longer lines give better accuracy). Mark each pin with a small cross. Remove the block and join the crosses with a **sharp pencil and ruler**.","**Normal**: draw perpendicular to the surface. **Angles i and r** are measured from the **normal**, with a protractor to the nearest degree.","**Reflection**: i = r. **Refraction**: n = sin i ÷ sin r. For the **critical angle**, n = 1 ÷ sin c.","**Lens (focal length)**: object (illuminated crosshair), lens, screen. **Move the screen slowly** to find the sharpest image, measure the distance **lens to screen**. For a **distant object** the image distance is approximately f. Alternatively when object distance u = image distance v = 2f, f = (u + v) ÷ 4.","Image characteristics: real or virtual, upright or inverted, magnified or diminished.","Use **repeats and an average** of the sharp image distance (the image seems in focus over a range)."],"ms":["view bases of pins","move screen slowly","use sharp pencil","pins widely spaced","measure from the normal","angles measured to the nearest degree"],"bad":["Measuring angles from the surface.","Using the tops of pins.","Thick pencil lines."]},{"t":"Safety","ask":"'State a safety precaution' and 'Describe a risk'.","how":["Write a **hazard and the matching precaution**.","**Hot water or hot objects**: handle with tongs or heat-proof gloves, don't carry, wear goggles, stand while heating.","**Electricity**: low voltage (cells or low-voltage supply), dry hands, switch off before changing the circuit; wire can get hot: switch off between readings.","**Falling masses or heavy objects**: put a **cushion or box of sand** under them, keep feet clear.","**Glass (blocks, thermometers)**: place away from the edge, sweep broken glass carefully.","**Lasers and bright lamps**: never look directly into the beam.","**Springs** can snap back: eye protection.","**Spills**: clean up water on the floor immediately."],"ms":["suitable precaution e.g. goggles / tongs","sand tray / cushion to catch masses","do not look directly at the laser"],"bad":["'Be careful'.","A precaution that has no link to the hazard."]},{"t":"Mechanics and timing","ask":"'Describe how to measure the period', 'Find the acceleration', 'Determine the extension per unit load'.","how":["**Pendulum**: length measured from the pivot to the **centre of the bob**, small swings (less than 10° to 15°), time **20 oscillations** and divide. T² against L is a straight line through the origin.","**Spring**: measure the **original length** with the ruler **beside** the spring, vertical. Add each load, measure the length, **extension = length − original**. Plot extension against load. The gradient or its reciprocal gives the spring constant (k = F ÷ x).","**Speed or acceleration**: measure distance with a ruler/tape, time with a stopwatch or light gate. **a = (v − u) ÷ t** or from the gradient of a speed–time graph.","**Density**: mass (balance) and volume (ruler or displacement). ρ = m ÷ V.","**Moments**: balance a metre rule on a pivot; moment = force × perpendicular distance; clockwise = anticlockwise.","Use a **mean of repeated** timings."],"ms":["time 20 oscillations / many oscillations","measure length to the centre of the bob","small angle of swing","ruler vertical next to the spring"],"bad":["Timing only one oscillation.","Measuring to the top of the bob."]},{"t":"Heating and cooling experiments","ask":"'Describe an experiment to investigate cooling' and 'Draw a cooling curve'.","how":["**Fixed variables**: same **volume** of water, same **starting temperature** (e.g. 80 °C), same beaker, same room temperature and position.","**Stir** gently before each reading and **read the thermometer at eye level** with the bulb in the middle of the water.","Record temperature at **regular time intervals** (e.g. every 30 s) for 10 minutes. Table: time / s, temperature / °C.","**Plot temperature (y) against time (x).** The curve is steep at first, then flattens as it approaches room temperature (rate of cooling falls as the difference falls).","Heat loss reduced by a **lid**, **lagging**, or shiny surfaces (less radiation), and a **polystyrene** cup (less conduction).","**Specific heat capacity**: ΔE = VIt (electrical) = mcΔθ. Insulate and use a small amount of oil around the thermometer in the block.","Reduce error by repeating, using a data logger, and measuring the starting temperature carefully."],"ms":["same volume of water","same starting temperature","stir before reading","use a lid / insulation","temperature at regular time intervals","use thermometer at eye level"],"bad":["Not saying what is controlled.","Taking readings at irregular intervals."]}],"exps":[{"t":"Simple pendulum: period and length","ch":[1,2],"aim":"Investigate how the length of a pendulum affects its period.","iv":"length L of the pendulum (e.g. 20, 40, 60, 80, 100 cm)","dv":"time for 20 oscillations, then period T","ctrl":["mass of the bob","angle of swing (small, same, under 10 to 15°)","same pivot and string"],"app":"string, bob, clamp and stand, ruler, stopwatch, protractor","steps":["Set up the pendulum with a **fixed pivot**. Measure **L from the pivot to the centre of the bob** with a ruler.","Pull the bob back through a **small angle** and release.","Time **20 complete oscillations** with the stopwatch, starting and stopping as the bob passes a **fiducial marker** at the centre.","Calculate **T = time ÷ 20**. **Repeat** and average.","Change L (**keep the mass and angle constant**) and repeat."],"res":"Longer pendulum, longer period. T² is **directly proportional** to L (graph of T² against L is a straight line through the origin).","tips":["Table: L / cm, time for 20 oscillations / s (two readings and mean), T / s, T² / s².","Error: reaction time. Improve: time more oscillations, light gate, video.","Safety: swinging mass, keep clear."]},{"t":"Density of regular, irregular solids and liquids","ch":[4],"aim":"Determine density by measuring mass and volume.","iv":"not applicable (or material)","dv":"density ρ = m ÷ V","ctrl":["use the same measuring instruments","read the meniscus at eye level","dry the object"],"app":"balance, ruler or vernier, measuring cylinder, string, water, eureka can","steps":["**Regular solid**: measure the **mass** on a balance. Measure length, width and height with a ruler: **V = l × w × h**.","**Irregular solid**: put water in a measuring cylinder (record V₁), lower the object on a string and record V₂. **V = V₂ − V₁** (**displacement**).","**Liquid**: mass of an empty measuring cylinder, then with liquid. Subtract, and read the **volume** at the bottom of the meniscus.","Calculate **ρ = m ÷ V** (g/cm³). Repeat and average."],"res":"Density is a property of the material: values such as water 1.0 g/cm³, iron 7.9 g/cm³. Floats if less dense than the liquid.","tips":["Error: air bubbles on the object, parallax, water splashing. Improve: tap bubbles off, use a bigger cylinder, lower slowly.","Units: 1 g/cm³ = 1000 kg/m³."]},{"t":"Speed and acceleration of a trolley on a slope","ch":[2],"aim":"Find how the height of a ramp affects the acceleration.","iv":"height of the ramp (cm)","dv":"time to travel a fixed distance (s), then acceleration","ctrl":["distance travelled (e.g. 1.00 m from rest)","mass of the trolley","same release point","same surface"],"app":"trolley, ramp, metre rule, stopwatch, books or blocks","steps":["Place a marker and release the trolley from rest at the **same start** each time.","Time how long it takes to travel a **fixed measured distance**.","**Repeat 3 times** and average.","Increase the ramp height and repeat. Acceleration: **a = 2s ÷ t²** (from rest) or use speed–time data."],"res":"Higher ramp, larger acceleration, shorter time.","tips":["Graph: acceleration against height (or sin of the angle).","Error: reaction time at start and end. Improve: light gate or video; longer distance."]},{"t":"Hooke's law with a spring","ch":[5],"aim":"Find the relationship between load and extension and the spring constant.","iv":"load (force) added to the spring (N, e.g. 1, 2, 3, 4, 5 N)","dv":"extension of the spring (cm)","ctrl":["same spring","ruler vertical beside the spring","wait for the spring to settle","zero at the same point"],"app":"spring, clamp and stand, masses and hanger, ruler","steps":["Clamp the spring vertically. Measure the **original length**.","Add a **mass** and measure the new length with the ruler (eye level, perpendicular).","**Extension = length − original length**.","Add more masses; take readings when loading and unloading; **repeat** and average."],"res":"**Extension is directly proportional to load** up to the **limit of proportionality**; the graph is a straight line through the origin then bends. **k = F ÷ x** (gradient of F against x).","tips":["Table: load / N, length / cm, extension / cm.","Error: parallax, spring not at rest. Improve: use a set square, a pointer on the spring, wait for oscillation to stop.","Safety: eye protection (springs can fly off)."]},{"t":"Moments: principle of moments","ch":[5],"aim":"Show that clockwise moments equal anticlockwise moments for a balanced beam.","iv":"distance of one mass from the pivot","dv":"distance of the other mass needed to balance","ctrl":["pivot at the centre of the rule (or allow for the weight of the rule)","same masses (known)","perpendicular distances"],"app":"metre rule, pivot, known masses, string/loops, ruler","steps":["Balance the metre rule on a pivot at the 50 cm mark.","Hang a known weight W₁ at distance d₁ on one side.","Hang W₂ on the other side and slide until the rule **balances horizontally**; measure d₂.","Calculate **W₁d₁** and **W₂d₂**. Repeat for other distances."],"res":"W₁d₁ ≈ W₂d₂ (equal within the limits of experimental accuracy). Unknown weight W = W₁d₁ ÷ d₂.","tips":["Error: friction at the pivot, rule not level. Improve: sharp pivot, check level, repeat.","Safety: place a cushion or sand tray under the masses."]},{"t":"Centre of gravity of an irregular lamina","ch":[5],"aim":"Find the centre of gravity of a card shape.","iv":"not applicable","dv":"point where plumb lines cross","ctrl":["lamina hangs freely","pin through a hole near the edge","plumb line hangs without touching"],"app":"irregular card, pin, clamp, plumb line, pencil, ruler","steps":["Make three small holes near the edge. Hang the lamina from a pin in the first hole so it **swings freely**.","Hang the **plumb line** from the same pin. When still, mark two points under the string, join them with a ruler.","Repeat from the other holes.","The lines **cross at the centre of gravity**."],"res":"The three lines meet at one point (the centre of gravity). It balances on the tip of a pencil.","tips":["Error: friction at the pin, thick lines. Improve: larger hole, sharp pencil."]},{"t":"Friction on different surfaces","ch":[5],"aim":"Compare the force needed to pull a block over different surfaces.","iv":"type of surface (or mass added to the block)","dv":"force needed to pull at constant speed (N)","ctrl":["same block and area","same speed of pulling","same mass"],"app":"wooden block, newton meter, surfaces (wood, sandpaper, carpet), masses","steps":["Place the block on the surface and attach the **newton meter**.","Pull it **slowly at a steady speed** and read the force.","**Repeat** 3 times and average. Change the surface."],"res":"Rougher surface, larger friction force. Larger mass gives a larger force (more normal reaction).","tips":["Error: uneven pulling. Improve: pull with a motor or use a force sensor."]},{"t":"Energy and power: climbing stairs","ch":[7],"aim":"Find the useful power of a person climbing steps.","iv":"not applicable (or mass or number of steps)","dv":"power P = mgh ÷ t","ctrl":["same steps","same person","same mass"],"app":"bathroom scales (mass), tape measure, stopwatch, steps","steps":["Measure the **mass** of the person (kg).","Measure the **vertical height** of the steps (m): the sum of the step heights.","Time the person climbing the steps at a steady pace.","Calculate work **W = mgh**, then **power = W ÷ t**. Repeat and average."],"res":"Power in watts (e.g. 70 kg × 10 × 3 m ÷ 5 s = 420 W).","tips":["Error: timing at start and end, height measured as distance along the slope. Improve: use two people and light gates."]},{"t":"Specific heat capacity of a metal block","ch":[10],"aim":"Measure the specific heat capacity of a metal.","iv":"time of heating (min)","dv":"temperature of the block (°C)","ctrl":["mass of block","same voltage and current","insulation (lagging)","thermometer in oil in the hole"],"app":"block with holes, immersion heater, joulemeter or ammeter and voltmeter, thermometer, stopwatch, insulation, balance","steps":["Measure the **mass m** of the block. Put the heater and thermometer in the holes (a drop of oil for contact). **Insulate** the block.","Record the **start temperature**. Switch on the heater and the stopwatch.","Record the **current I, voltage V and temperature every minute** for 10 minutes.","**Energy E = V × I × t**. Calculate **c = E ÷ (m × Δθ)**. Plot a graph of temperature against time."],"res":"c for aluminium ≈ 900 J/(kg °C), for copper ≈ 390 J/(kg °C). Experimental values are **higher** because of energy lost to the surroundings.","tips":["Improve: lag the block, use a lid, stir if a liquid, maintain a constant power.","Safety: hot heater, electricity near water."]},{"t":"Cooling curve of hot water","ch":[10,11],"aim":"Show how the temperature of hot water changes with time and how insulation affects it.","iv":"insulation or container (e.g. lid, no lid, shiny, black)","dv":"temperature (°C) at regular times","ctrl":["volume of water","starting temperature (e.g. 80 °C)","room temperature","same beaker size","stir before reading"],"app":"beakers or cans, hot water, thermometer, stopwatch, lids, lagging","steps":["Pour the **same volume** of hot water into each container.","Record the **starting temperature** and start the stopwatch.","Record the temperature **every 30 s** for 10 minutes (**stir before each reading** and read at eye level).","Plot temperature (y) against time (x) for each container."],"res":"Curves fall quickly at first then flatten towards room temperature. Insulated or lidded cans cool more slowly; black matt cools faster than shiny.","tips":["Error: stirring unevenly, delay. Improve: use a data logger, lid on the beaker, keep out of draughts."]},{"t":"Good and bad emitters and absorbers of infrared","ch":[11],"aim":"Compare how surfaces emit or absorb infrared radiation.","iv":"surface colour/texture (matt black, shiny silver, white)","dv":"temperature fall (emitters) or rise (absorbers), or detector reading","ctrl":["same starting temperature of water","same volume","same distance from the detector or heater","same time"],"app":"metal cans with different surfaces, hot water, thermometers, stopwatch; or Leslie cube and infrared detector; heater, thermometer","steps":["**Emitters**: fill each can with the same volume of hot water, record the start temperature, then the temperature after 10 min (or use a Leslie cube and measure at a fixed distance).","**Absorbers**: place equal cans at the same distance from a heater; record the temperature rise after 10 minutes.","Repeat and average."],"res":"**Dull black** surfaces are the best emitters and absorbers; **shiny silver/white** are the worst.","tips":["Improve: use a lid to reduce convection, a data logger, same distance."]},{"t":"Conduction in different materials","ch":[11],"aim":"Compare the thermal conductivity of different rods.","iv":"material of the rod (copper, iron, glass, wood)","dv":"time for the wax to melt and pin to fall (s)","ctrl":["same length and thickness","same amount of wax","same heating (flame or hot water) and starting point"],"app":"rods, wax, drawing pins, Bunsen or hot water bath, stopwatch, tripod, heatproof mat","steps":["Attach a pin with the same amount of **wax** at the same distance from the heated end on each rod.","Heat all the rod ends equally and **start the timer**.","Record the **time for each pin to fall**."],"res":"Metals conduct best (copper fastest). Glass and wood are insulators.","tips":["Error: uneven heating, different wax. Improve: hot water bath, thermometers along the rod."]},{"t":"Speed of sound by echo","ch":[15],"aim":"Measure the speed of sound in air.","iv":"not applicable (or distance)","dv":"time for the echo","ctrl":["same distance","same sound source","same person timing"],"app":"stopwatch, measuring tape or wheel, a wall, a clapper (two blocks)","steps":["Stand a measured distance **d** from a large wall (at least 50 m).","Clap and **start the timer at the clap**; stop at the echo.","Time **several claps** (clap in rhythm with the echo) and calculate the average time for one echo.","**Speed = 2d ÷ t**."],"res":"About **330 to 340 m/s** in air.","tips":["Error: reaction time. Improve: use a longer distance, time 10 echoes, use a microphone and data logger."]},{"t":"Reflection by a plane mirror (pin method)","ch":[13],"aim":"Show that angle of incidence equals the angle of reflection.","iv":"angle of incidence i (e.g. 20°, 30°, 40°, 50°, 60°)","dv":"angle of reflection r","ctrl":["same mirror position on the line","pins at least 5 cm apart","angles measured from the normal"],"app":"plane mirror, paper, pins, protractor, ruler, sharp pencil, corkboard","steps":["Draw a line for the mirror and a **normal**. Draw an incident ray at angle i. Put two pins P₁, P₂ on it.","Look from the other side and put **P₃, P₄ so that the four pins line up**, viewing the **bases of the pins**.","Remove pins, draw through P₃, P₄ to the mirror. Measure **r from the normal** with a protractor.","Repeat for five angles and plot r against i."],"res":"r = i: a straight line with gradient 1 through the origin.","tips":["Error: thick lines, pins too close. Improve: sharp pencil, pins far apart."]},{"t":"Refraction through a rectangular block","ch":[13],"aim":"Find the refractive index of glass.","iv":"angle of incidence i","dv":"angle of refraction r","ctrl":["same block","pins at least 5 cm apart","angles from the normal"],"app":"glass block, paper, pins, protractor, ruler, sharp pencil","steps":["Draw round the block. Draw a **normal** and an incident ray at angle i. Place P₁, P₂ on it.","View through the block and place **P₃, P₄** in line with the images of P₁, P₂ (look at the **bases**).","Remove the block, join P₃, P₄ to the block's edge, join the entry and exit points: **angle r** inside the block.","Repeat for 5 angles. Plot **sin i against sin r**; **gradient = n**. n = sin i ÷ sin r."],"res":"n ≈ 1.5 for glass. The emergent ray is **parallel** to the incident ray and **shifted sideways**.","tips":["Error: parallax in viewing, thick lines. Improve: pins far apart, thin line."]},{"t":"Critical angle using a semicircular block","ch":[13],"aim":"Find the critical angle and refractive index.","iv":"angle of incidence on the flat face (increased gradually)","dv":"angle at which the emergent ray travels along the surface or disappears (TIR)","ctrl":["ray aimed at the centre of the flat face","same block"],"app":"semicircular block, ray box, paper, protractor","steps":["Place the block with the **curved side towards** the ray box and aim the ray at the **centre of the flat face** along a radius.","Increase the angle of incidence slowly until the emergent ray lies along the **flat face** (refraction angle 90°). That incident angle is **c**.","Measure c with a protractor. **n = 1 ÷ sin c**."],"res":"For glass c ≈ 42°, n ≈ 1.5. Above c: total internal reflection.","tips":["Error: judging when the ray is on the surface. Improve: repeat and average, darken the room."]},{"t":"Focal length of a converging lens","ch":[13],"aim":"Find the focal length of a lens.","iv":"object distance u","dv":"image distance v","ctrl":["same lens","object and screen on the same axis","bright object"],"app":"converging lens, illuminated object (crosshair), screen, metre rule, holder","steps":["Place the **object** at a measured distance **u** from the lens.","**Move the screen slowly** until a **sharp image** forms, measure v.","Repeat for several u. Use **1/f = 1/u + 1/v** (or find f from a distant object: the image distance ≈ f).","When **u = v = 2f**, f = (u + v) ÷ 4."],"res":"Image real, inverted. f from the lens equation is the same for all u (within experimental accuracy).","tips":["Error: judging sharpest image. Improve: move the screen backwards and forwards and take the mean, darken the room, measure from the centre of the lens."]},{"t":"Resistance of a wire and its length","ch":[17],"aim":"Find how the resistance of a wire depends on its length.","iv":"length of wire (e.g. 20, 40, 60, 80, 100 cm)","dv":"resistance R = V ÷ I","ctrl":["same wire (material and thickness)","same temperature (low current, switch off between readings)","same voltage supply"],"app":"power supply (or cells), wire on a metre rule, ammeter, voltmeter, crocodile clips, switch, leads","steps":["Connect the wire in series with the **ammeter** and the **supply**; connect the **voltmeter in parallel** across the length.","Close the switch and read **I and V**. **Switch off** to prevent heating.","Calculate **R = V ÷ I**. Repeat for different lengths and **repeat each reading**."],"res":"**R is directly proportional to length** (graph through the origin). Doubling length doubles R.","tips":["Error: wire heating up, contact resistance. Improve: low current, switch off between readings, clean clips.","Safety: wire can get hot."]},{"t":"Current–voltage characteristic","ch":[17],"aim":"Plot I–V graphs for a resistor and a lamp.","iv":"p.d. across the component (V)","dv":"current through the component (A)","ctrl":["same component","temperature (as far as possible)","same meters"],"app":"power supply, variable resistor (or potential divider), ammeter, voltmeter, component, switch","steps":["Connect the component in series with the ammeter and variable resistor, with the **voltmeter in parallel** across it.","Change the variable resistor to alter V from 0 up in steps and record **I and V**.","Reverse the supply for negative values (diode: very small reverse current)."],"res":"**Resistor**: straight line through the origin (constant R). **Filament lamp**: curve flattening (R increases as the filament heats). **Diode**: current only one way.","tips":["Plot I (y) against V (x). R = V ÷ I at a point is not the gradient for the lamp."]},{"t":"Series and parallel circuits","ch":[18],"aim":"Investigate current and p.d. in series and parallel circuits.","iv":"number or arrangement of resistors/lamps","dv":"current or p.d.","ctrl":["same supply voltage","same lamps","same meters"],"app":"power supply, lamps/resistors, ammeters, voltmeters, switch","steps":["Connect two lamps in **series**. Measure the **current at several points** and the **p.d. across each lamp and the supply**.","Connect them in **parallel**: measure the current in each branch and the main current.","Compare."],"res":"**Series**: same current everywhere; p.d.s add to the supply p.d. **Parallel**: same p.d. across each branch; currents add (I = I₁ + I₂).","tips":["Voltmeter in parallel; ammeter in series. Check zero errors."]},{"t":"Thermistor or LDR resistance","ch":[18],"aim":"Investigate how resistance depends on temperature or light.","iv":"temperature of the thermistor (water bath) or distance of the lamp from the LDR","dv":"resistance R = V ÷ I","ctrl":["same voltage","same component","let temperature settle","dark room except for the lamp (LDR)"],"app":"thermistor or LDR, ammeter, voltmeter, supply, water bath and thermometer, lamp and ruler","steps":["Place the **thermistor in a water bath** with a thermometer (waterproof). Connect with the ammeter in series and voltmeter in parallel.","At each temperature (e.g. 20 to 80 °C in 10 °C steps) wait until the thermometer is steady and read I and V. R = V ÷ I.","For an LDR change the **distance** of the lamp and use a dark room."],"res":"Thermistor (NTC): **resistance falls as temperature rises**. LDR: **resistance falls as light intensity increases**.","tips":["Plot R against θ. Improve: stir the water, use a heat shield."]},{"t":"Electromagnet strength","ch":[16,20],"aim":"Find how the number of turns or the current affects the strength of an electromagnet.","iv":"number of turns of wire (or current)","dv":"number of paper clips (or pins) picked up","ctrl":["same iron nail (core)","same current (or same turns)","same size of paper clips","same supply"],"app":"nail, insulated wire, cell or power supply, switch, paper clips, ammeter","steps":["Wind the **wire round the nail** with 10 turns. Connect to the supply and an **ammeter** (to check the current).","Put the nail near a pile of paper clips and **count the number lifted**.","Repeat with 20, 30, 40, 50 turns at the **same current**. **Repeat each and average**."],"res":"More turns (or a larger current) picks up more clips (a stronger field).","tips":["Error: wire gets hot, clips stuck together. Improve: switch off between readings, same shape of clip.","Safety: wire heats."]},{"t":"Electromagnetic induction","ch":[20],"aim":"Investigate what affects the induced e.m.f. in a coil.","iv":"speed of the magnet (or number of turns or strength of the magnet)","dv":"deflection of the galvanometer or voltage reading","ctrl":["same coil","same magnet","same distance moved"],"app":"coil, bar magnet, sensitive voltmeter or galvanometer, leads","steps":["Connect the coil to the meter. Push the magnet into the coil at a **slow** speed, record the deflection.","Repeat at a **faster** speed, with a stronger magnet, then more turns.","Note that no movement gives **no e.m.f.**. Reverse the direction or the pole gives the opposite deflection."],"res":"Larger deflection with faster movement, stronger magnet or more turns.","tips":["Improve: use a data logger to read the peak, repeat each reading."]},{"t":"Plotting magnetic field lines","ch":[16],"aim":"Plot the field pattern around a bar magnet.","iv":"not applicable","dv":"direction of compass needle","ctrl":["no other magnets or iron nearby","same compass"],"app":"bar magnet, plotting compass, paper, pencil","steps":["Place the magnet on paper and draw round it.","Put the compass near the **N pole**, mark the **two ends** of the needle with dots.","Move the compass so its tail is on the last dot and repeat to follow the line until it reaches the **S pole**. Join the dots.","Repeat from other starting points."],"res":"Field lines go from **N to S** outside the magnet, are closer where the field is stronger and never cross.","tips":["Alternative: iron filings on paper over the magnet (tap gently). Direction found using the compass."]}]};
+function p6guide(tab,chf){
+  tab=tab||'skills';chf=chf||0;
+  const G=P6G; window.scrollTo(0,0);
+  const tabs=[['skills','Skills by question type'],['exp','Experiment bank'],['intro','How the paper works']];
+  let h=`<button class="sm" id="p6bk">All chapters</button><h2 style="margin-top:12px">Paper 6 guide</h2><div class="row">${tabs.map(t=>`<button class="${tab===t[0]?'pri':''}" data-p6t="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  if(tab==='intro')h+='<div class="p6">'+G.intro.map(x=>`<p>${nbold(x)}</p>`).join('')+'</div>';
+  if(tab==='skills')h+='<div class="p6">'+G.skills.map((s,i)=>`<details class="p6d"><summary><b>${esc(s.t)}</b></summary><p class="p6a">${nbold(s.ask)}</p><ul class="p6h">${s.how.map(x=>`<li>${nbold(x)}</li>`).join('')}</ul>${s.ms&&s.ms.length?`<div class="p6m"><span class="nk">Mark scheme wording</span>${s.ms.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}${s.bad&&s.bad.length?`<div class="p6b"><span class="nk">Marks lost by</span><ul>${s.bad.map(x=>`<li>${nbold(x)}</li>`).join('')}</ul></div>`:''}</details>`).join('')+'</div>';
+  if(tab==='exp'){
+    const chs=[...new Set(G.exps.flatMap(e=>e.ch))].sort((a,b)=>a-b);
+    h+=`<div class="row"><b>Chapter</b><select id="p6ch"><option value="0">All</option>${chs.map(c=>`<option value="${c}" ${c==chf?'selected':''}>${c}. ${esc(CH[c]||'')}</option>`).join('')}</select></div><div class="p6">`;
+    h+=G.exps.map((e,i)=>({e,i})).filter(o=>!chf||o.e.ch.includes(chf)).map(({e,i})=>`<details class="p6d"><summary><b>${esc(e.t)}</b> <span class="mu">${e.ch.map(c=>c+'. '+(CH[c]||'')).join(', ')}</span></summary>
+<p class="p6a">${nbold(e.aim)}</p>
+<div class="p6g"><div><span class="nk">Independent variable</span><br>${nbold(e.iv)}</div><div><span class="nk">Dependent variable</span><br>${nbold(e.dv)}</div></div>
+<span class="nk">Keep constant</span><ul>${e.ctrl.map(x=>`<li>${nbold(x)}</li>`).join('')}</ul>
+<span class="nk">Apparatus</span><p>${nbold(e.app)}</p>
+<span class="nk">Method</span><ol class="p6h">${e.steps.map(x=>`<li>${nbold(x)}</li>`).join('')}</ol>
+<div class="we"><div class="nk">Expected result</div><p>${nbold(e.res)}</p></div>
+<span class="nk">Errors, improvements and safety</span><ul>${e.tips.map(x=>`<li>${nbold(x)}</li>`).join('')}</ul>
+<div class="row2"><button class="sm" data-p6q="${i}">Practise Paper 6 questions on ${e.ch.length>1?'these chapters':'this chapter'}</button></div></details>`).join('')+'</div>';
+  }
+  app.innerHTML=h;
+  $('#p6bk').onclick=()=>revise();
+  app.querySelectorAll('[data-p6t]').forEach(b=>b.onclick=()=>p6guide(b.dataset.p6t,chf));
+  const sel=$('#p6ch'); if(sel)sel.onchange=()=>p6guide('exp',+sel.value);
+  app.querySelectorAll('[data-p6q]').forEach(b=>b.onclick=()=>{const e=G.exps[+b.dataset.p6q];const pool=shuffle(ALL.filter(i=>i.p==6&&i.ch.some(c=>e.ch.includes(c))));if(!pool.length){b.textContent='No Paper 6 questions tagged to this chapter';return}start(pool.slice(0,12),{title:'Paper 6: '+e.t})});
+}
+
+function revise(c){
+  tab='revise';
+  const have=Object.keys(NOTES).map(Number).sort((a,b)=>a-b);
+  if(!c){
+    app.innerHTML='<h2>Revise</h2><div class="row"><button class="pri" id="p6g">Paper 6 guide</button><button class="pri" id="fs">Formula sheet</button><button id="fd2">Formula drill</button></div><p class="mu">Chapter notes in syllabus order. Switch between clean notes and the full past-question view with mark schemes. More chapters can be added: send the notes file and it goes in here.</p><div class="grid">'+Object.keys(CH).map(k=>`<button class="tile" data-c="${k}" ${NOTES[k]?'':'disabled'}><span><span class="t1">${k}. ${CH[k]}</span><br><span class="mu">${NOTES[k]?(()=>{const t=rvStats(k);return t.n?t.g+' of '+t.n+' points done':'Notes ready'})():'No notes yet'}</span></span></button>`).join('')+'</div>';
+    app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>revise(+b.dataset.c));$('#p6g').onclick=()=>p6guide();$('#fs').onclick=()=>formulas();$('#fd2').onclick=()=>formulas('drill'); return;
+  }
+  window.scrollTo(0,0);
+  const secs=NOTES[c]||[];
+  app.innerHTML=`<button class="sm" id="bk">All chapters</button><div class="notes"><h2 style="margin-top:12px">Chapter ${c} ${CH[c]}</h2><div class="row"><button class="pri" id="qz">Quiz me on this chapter</button><button id="q4">Paper 4 (${cnt(c,4)})</button><button id="q6" ${cnt(c,6)?'':'disabled'}>Paper 6 (${cnt(c,6)})</button><button id="q2" ${cnt(c,2)?'':'disabled'}>Paper 2 MCQ (${cnt(c,2)})</button></div><div class="vt"><button id="vn" class="${RV=='n'?'on':''}">Notes</button><button id="vp" class="${RV=='p'?'on':''}">With past questions</button></div><div id="prg"></div>`+
+   secs.map(s=>`<h2 class="chh">${esc(s.h)}</h2>`+s.blocks.map(b=>(RV=='n'?noteHTML:blockHTML)(b,c)).join('')).join('')+'</div>';
+  const bodyOf=async(bt)=>{
+    const w=bt.nextElementSibling, it=BY[bt.dataset.qid]; if(!it){w.innerHTML='<p class="mu">Not found in the question bank.</p>';return}
+    bt.dataset.l=bt.dataset.l||'Show the original question'; bt.textContent='Hide the original question'; w.innerHTML='<p class="mu">Loading...</p>'; w.innerHTML=await body(it)};
+  document.querySelectorAll('[data-qid]').forEach(bt=>bt.onclick=async()=>{
+    const w=bt.nextElementSibling; if(w.innerHTML&&!w.innerHTML.includes('Loading')){w.innerHTML='';bt.textContent=bt.dataset.l||'Show the original question';return} await bodyOf(bt)});
+  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);if(!e.target.nextElementSibling.innerHTML)bodyOf(e.target)}}),{rootMargin:'300px'}):null;
+  document.querySelectorAll('[data-auto]').forEach(bt=>{if(io)io.observe(bt)});
+  const paint=()=>{const t=rvStats(c);const el=$('#prg');if(el)el.innerHTML=`<div class="mu">${t.g} of ${t.n} points marked done${t.r?' · '+t.r+' to revisit':''}</div><div class="pgb"><i style="width:${t.n?Math.round(100*t.g/t.n):0}%"></i></div>`};paint();
+  document.querySelectorAll('.tk').forEach(bt=>bt.onclick=()=>{
+    const pt=bt.closest('.pt'),k=pt.dataset.k,v=bt.dataset.t;const rv=P().rv||(P().rv={});
+    if(rv[k]&&rv[k].s===v){delete rv[k]}else{rv[k]={s:v,ts:Date.now()}}
+    pt.querySelectorAll('.tk').forEach(x=>{x.classList.toggle('on',!!rv[k]&&rv[k].s===x.dataset.t)});save();paint()});
+  document.querySelectorAll('[data-qz]').forEach(bt=>bt.onclick=()=>{
+    const list=bt.dataset.qz.split(',').map(i=>BY[i]).filter(Boolean);if(!list.length)return;
+    start(shuffle(list.slice()),{title:'This point'})});
+  const qk=p=>{const l=ALL.filter(i=>i.p==p&&i.ch.includes(c));if(!l.length)return;start(shuffle(l.slice()).slice(0,15),{title:CH[c]+' '+PN[p]})};
+  $('#q4').onclick=()=>qk(4);$('#q6').onclick=()=>qk(6);$('#q2').onclick=()=>qk(2);
+  $('#bk').onclick=()=>revise(); $('#qz').onclick=()=>custom([c]);
+  const sv=v=>{RV=v;try{localStorage.setItem('physquiz.rview',v)}catch(e){}revise(c)};
+  $('#vn').onclick=()=>sv('n'); $('#vp').onclick=()=>sv('p');
+}
+
+/* ---------- lock ---------- */
+function lockScreen(){
+  const m=P().must, list=m.ids.map(id=>BY[id]).filter(Boolean), marks=list.reduce((a,x)=>a+x.m,0);
+  $('#nav').innerHTML=''; T=null;
+  app.innerHTML=`<div class="card"><h2>Locked until you finish your test</h2><p>${list.length} questions, ${marks} marks. Answer every question to unlock the rest of the site.</p>
+  <div class="row"><button class="pri" id="ls">Start the test</button></div>
+  <details class="mu"><summary>Unlock without finishing</summary><p>Type <b>skip</b> to confirm.</p><input id="lsk" type="text"> <button id="lsb">Unlock</button></details></div>`;
+  $('#ls').onclick=()=>start(list,{title:m.title,timer:m.timer,must:true});
+  $('#lsb').onclick=()=>{if($('#lsk').value.trim().toLowerCase()=='skip'){clearMust();nav('topics')}};
+}
+function clearMust(){P().must=null;P().mustCleared=Date.now();save()}
+
+/* ---------- profile ---------- */
+function profile(){
+  const p=P();
+  app.innerHTML=`<h2>Profile</h2><div class="card"><p class="mu" id="stt"></p>
+  <div class="row"><label>Name <input id="pn" type="text" maxlength="40"></label>
+  <label>First exam date <input id="pe" type="date"></label>
+  <label>Target grade <select id="pt"><option value="">-</option>${['100%','99%','A*','A','B','C'].map(g=>`<option>${g}</option>`).join('')}</select></label>
+  <label>Daily goal (questions) <input id="pg" type="number" min="1" max="500" style="width:90px"></label></div>
+  <div class="row"><button class="pri" id="ps">Save details</button><span id="pm" class="mu"></span></div></div>
+  <div class="card"><b>Progress</b><p class="mu">Scores, mistake log, notes and drawings are saved per question and follow you across devices.</p><button id="rs2">Reset all progress</button> <span id="lo"></span></div>`;
+  $('#stt').textContent='Status: '+status;
+  $('#pn').value=p.name||'';$('#pe').value=p.exam||'';$('#pt').value=p.target||'';$('#pg').value=p.goal||20;
+  $('#ps').onclick=()=>{Object.assign(P(),{name:$('#pn').value.trim(),exam:$('#pe').value,target:$('#pt').value,goal:Math.max(1,+$('#pg').value||20)});save();hello();$('#pm').textContent='Saved.'};
+  $('#rs2').onclick=()=>{if($('#rs2').dataset.s){store.items={};P().x={};P().runs=[];P().daily={};P().last=null;save();$('#rs2').textContent='Done'}else{$('#rs2').dataset.s=1;$('#rs2').textContent='Click again to confirm'}};
+  if(window.profileExtra)window.profileExtra();
+}
+
+/* ---------- test runner ---------- */
+function start(list,opt){
+  if(!list.length)return;
+  preload(list);
+  const marks=list.reduce((a,x)=>a+x.m,0);
+  const mins=Math.max(1,Math.round(list.reduce((a,x)=>a+x.m*PERMARK[x.p],0)));
+  const prev=opt.resume;
+  T={list,i:0,res:list.map(()=>null),ans:list.map(()=>''),pk:list.map(()=>null),tk:list.map(()=>null),sec:list.map(()=>0),opt,left:opt.timer?(opt.exam?({2:45,4:75,6:60}[list[0].p]*60):mins*60):null,mins,marks,phase:'attempt',t0:Date.now(),cnt:list.map(()=>false)};
+  T.lastMeta=prev?{ids:prev.ids,done:prev.done.slice(),title:prev.title}:{ids:list.map(i=>i.id),done:[],title:opt.title};
+  T.idx=list.map(it=>T.lastMeta.ids.indexOf(it.id));
+  if(opt.timer){timer=setInterval(()=>{T.left--;const e=$('#tm');if(e)e.textContent=fmt(T.left);if(T.left<=0){clearInterval(timer);timer=null;T.opt.exam?startMarking():finish(true)}},1000)}
+  show();
+}
+function lap(){if(!T||T.phase=='done')return;const k=T.phase=='mark'?T.mk[T.mi]:T.i;const now=Date.now();if(k!=null&&T.sec[k]!=null)T.sec[k]+=(now-T.t0)/1000;T.t0=now}
+function commit(k,r){ // record an answer for question k
+  const it=T.list[k]; T.res[k]=r; lap();
+  if(!T.cnt[k]){T.cnt[k]=true;bump(1)}
+  const idx=T.idx[k]; if(!T.opt.exam&&!T.opt.paper&&idx>=0&&!T.lastMeta.done.includes(idx)){T.lastMeta.done.push(idx)}
+  if(!T.opt.exam&&!T.opt.paper)P().last={ts:Date.now(),ids:T.lastMeta.ids,done:T.lastMeta.done,title:T.lastMeta.title};
+  save();
+}
+async function show(){
+  if(T.opt.exam&&T.phase=='attempt') return showExam();
+  if(T.phase=='mark') return showMark();
+  T.t0=Date.now();
+  const it=T.list[T.i], r=T.res[T.i];
+  $('#nav').innerHTML='<button id="quit">Quit test</button>'; $('#quit').onclick=()=>{lap();if(timer){clearInterval(timer);timer=null}nav(T.opt.must?'topics':'topics')};
+  const bn=T.banner?`<div class="card" style="border-color:var(--no)">${esc(T.banner)}</div>`:''; T.banner=null;
+  app.innerHTML=bn+`<div class="top"><span>${esc(T.opt.title)} · ${T.i+1} of ${T.list.length}</span><span>${T.opt.timer?'<b id="tm">'+fmt(T.left)+'</b>':''}</span></div>
+  <div class="pg"><i style="width:${(T.i+1)/T.list.length*100}%"></i></div><div class="card"><div class="top"><span>${sname(it)} ${qlabel(it)} · ${it.m} mark${it.m==1?'':'s'}</span><span>${it.ch.map(c=>`<span class="tag">${c}. ${CH[c]}</span>`).join('')}</span></div><div id="qb"><p class="mu">Loading...</p></div><div id="ans"></div></div>`;
+  $('#qb').innerHTML=await body(it);
+  const A=$('#ans');
+  const after=(got)=>{ // shared feedback bits
+    A.querySelector('#fb').innerHTML=`<div id="fl"></div>${navBtns()}`;
+    flagBar(A.querySelector('#fl'),it,{});bindNext();
+  };
+  if(it.p==2){
+    A.innerHTML='<div class="opts">'+'ABCD'.split('').map(l=>`<button data-l="${l}">${l}</button>`).join('')+'</div><div class="row"><button id="dw2">Draw or write on the question</button></div><div id="fb"></div>';
+    $('#dw2').onclick=()=>annotate(it,true);
+    const lock=(pick)=>{A.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.l==it.a)b.classList.add('right');else if(b.dataset.l==pick)b.classList.add('wrong')});
+      $('#fb').innerHTML=`<p><b>${pick==it.a?'Correct.':'Wrong. The answer is '+it.a+'.'}</b></p>`;
+      const d=document.createElement('div');$('#fb').appendChild(d);d.id='fbx';const fl=document.createElement('div');d.appendChild(fl);d.insertAdjacentHTML('beforeend',navBtns());flagBar(fl,it,{});bindNext()};
+    if(r){lock(r.pick)}else A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const got=b.dataset.l==it.a?1:0;commit(T.i,{pick:b.dataset.l,got});const xx=X(it.id);xx.pick=b.dataset.l;xx.sec=Math.round(T.sec[T.i]);xx.ts=Date.now();finishItem(it,got);lock(b.dataset.l)});
+    T.keys=e=>{const k=e.key.toUpperCase();if('ABCD'.includes(k)&&k.length==1){const b=A.querySelector(`.opts button[data-l="${k}"]`);if(b&&!b.disabled)b.click()}else if(e.key=='Enter'){const n=$('#nx');if(n)n.click()}};
+  }else{
+    A.innerHTML=`<textarea id="ta" placeholder="Optional: write your answer here to commit to it before looking"></textarea><div class="row"><button id="rv" class="pri">Show mark scheme</button><button id="dw">Draw or write on the question</button></div><div id="ms"></div><div id="fb"></div>`;
+    if(T.ans[T.i])$('#ta').value=T.ans[T.i]; $('#ta').oninput=e=>{T.ans[T.i]=e.target.value};
+    const reveal=()=>{
+      $('#rv').disabled=true;
+      markUI($('#ms'),it,T.i,r,got=>{ // on change
+        T.res[T.i]={got};
+      });
+      $('#fb').innerHTML=`<div id="fl"></div>${navBtns()}`;
+      flagBar($('#fl'),it,{written:true});
+      const nx=$('#nx'),pv=$('#pv');
+      nx.onclick=()=>{const got=T.res[T.i]?T.res[T.i].got:0;commit(T.i,{got});const xx=X(it.id);xx.sec=Math.round(T.sec[T.i]);if(T.ans[T.i].trim())xx.ans=T.ans[T.i].slice(0,2500);xx.ts=Date.now();finishItem(it,got);if(T.i==T.list.length-1)finish();else{T.i++;show()}};
+      pv.onclick=()=>{lap();T.i--;show()};
+    };
+    $('#dw').onclick=()=>annotate(it,true);
+    $('#rv').onclick=reveal; if(r)reveal();
+    T.keys=null;
+  }
+}
+const navBtns=()=>`<div class="row"><button id="pv" ${T.i?'':'disabled'}>Back</button><button class="pri" id="nx">${T.i==T.list.length-1?'Finish':'Next'}</button></div>`;
+function bindNext(){const n=$('#nx'),p=$('#pv');if(n)n.onclick=()=>{lap();if(T.i==T.list.length-1)finish();else{T.i++;show()}};if(p)p.onclick=()=>{lap();T.i--;show()}}
+function recAttempt(it,got){const x=X(it.id);T.rid=T.rid||Date.now();x.h=x.h||[];const l=x.h[x.h.length-1];const e=[Date.now(),Math.min(got,it.m),it.m,T.rid];if(l&&l[3]===T.rid)x.h[x.h.length-1]=e;else x.h.push(e);if(x.h.length>15)x.h=x.h.slice(-15);x.ts=Date.now()}
+function missN(it){const h=(Xg(it.id).h||[]);const n=h.filter(a=>a[1]<a[2]).length;if(n)return n;const s=stat(it.id);return s&&s.e<s.t?1:0}
+function finishItem(it,got){ // write per-question result immediately so the mistake log is live
+  const s=store.items[it.id]||{e:0,t:0,n:0}; s.e=Math.min(got,it.m);s.t=it.m;if(T.phase!='done'){s.n=(s.n||0)+1;X(it.id).nl=0}s.ts=Date.now();store.items[it.id]=s;if(T.phase!='done')recAttempt(it,got); save();
+}
+function markUI(box,it,k,r,onchange){
+  const rows=it.rows&&it.rows.length?it.rows:[];
+  const tk=T.tk[k]||(T.tk[k]=new Set()); let manual=r?r.got:null;
+  const calc=()=>{let g=0;rows.forEach((row,ri)=>{let n=0;pts(row[1]).forEach((p,pi)=>{if(tk.has(ri+'.'+pi))n++});g+=Math.min(n,row[2]||n)});return Math.min(g,it.m)};
+  const cur=()=>manual!=null?manual:calc();
+  const draw=()=>{
+    box.innerHTML=`<div class="ms"><b>Mark scheme</b> <span class="mu">Tick the points you made, or set the marks yourself.</span>`+
+     (rows.length?rows.map((row,ri)=>`<div class="msrow"><div class="msh">${esc(row[0])} · ${row[2]} mark${row[2]==1?'':'s'}</div><ul>${pts(row[1]).map((p,pi)=>`<li><label><input type="checkbox" data-k="${ri}.${pi}" ${tk.has(ri+'.'+pi)?'checked':''}><span>${esc(p)}</span></label></li>`).join('')}</ul>${row[3]?`<div class="gd">${esc(row[3])}</div>`:''}</div>`).join(''):'<p class="mu">No mark scheme found for this part.</p>')+
+     `<div class="stepper"><button class="sm" id="mm">−</button><b id="gv">${cur()} / ${it.m}</b><button class="sm" id="mp">+</button><span class="mu">marks</span></div></div>`;
+    box.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{c.checked?tk.add(c.dataset.k):tk.delete(c.dataset.k);manual=null;upd()});
+    $('#mm').onclick=()=>{manual=Math.max(0,cur()-1);upd()};$('#mp').onclick=()=>{manual=Math.min(it.m,cur()+1);upd()};
+  };
+  const upd=()=>{const g=cur();$('#gv').textContent=g+' / '+it.m;onchange(g)};
+  draw(); onchange(cur());
+}
+
+const EH=it=>`<div class="top"><span>${sname(it)} ${qlabel(it)} · ${it.m} mark${it.m==1?'':'s'}</span></div>`;
+async function showExam(){
+  const it=T.list[T.i]; T.t0=Date.now(); const done=T.res.filter((r,k)=>T.list[k].p==2?r:T.ans[k].trim()).length;
+  $('#nav').innerHTML='<button id="quit">Quit paper</button>'; $('#quit').onclick=()=>{if(timer){clearInterval(timer);timer=null}nav('papers')};
+  app.innerHTML=`<div class="top"><span>${esc(T.opt.title)} · ${T.i+1} of ${T.list.length} · ${done} answered</span><span>${T.opt.timer?'<b id="tm">'+fmt(T.left)+'</b>':''}</span></div>
+   <div class="pg"><i style="width:${(T.i+1)/T.list.length*100}%"></i></div><div class="card">${EH(it)}<div id="qb"><p class="mu">Loading...</p></div><div id="ans"></div></div>
+  <div class="row"><button id="pv" ${T.i?'':'disabled'}>Back</button><button class="pri" id="nx">${T.i==T.list.length-1?'Submit paper':'Next'}</button>
+  <select id="jmp">${T.list.map((x,k)=>`<option value="${k}" ${k==T.i?'selected':''}>${qlabel(x)}${(x.p==2?T.res[k]:T.ans[k].trim())?' ✓':''}</option>`).join('')}</select></div>`;
+  $('#qb').innerHTML=await body(it);
+  const A=$('#ans');
+  if(it.p==2){
+    const r=T.res[T.i];
+    A.innerHTML='<div class="opts">'+'ABCD'.split('').map(l=>`<button data-l="${l}" class="${r&&r.pick==l?'on':''}">${l}</button>`).join('')+'</div>';
+    const pick=l=>{T.res[T.i]={pick:l,got:l==it.a?1:0};A.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',b.dataset.l==l))};
+    A.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>pick(b.dataset.l));
+    T.keys=e=>{const k=e.key.toUpperCase();if(k.length==1&&'ABCD'.includes(k))pick(k);else if(e.key=='Enter')$('#nx').click()};
+  }else{
+    A.innerHTML='<textarea id="ta" placeholder="Write your answer"></textarea>'; $('#ta').value=T.ans[T.i]; $('#ta').oninput=e=>{T.ans[T.i]=e.target.value}; T.keys=null;
+  }
+  A.insertAdjacentHTML('beforeend','<div class="row"><button id="dwx">Draw or write on the question</button></div>');$('#dwx').onclick=()=>annotate(it,true);
+  const go=fn=>{lap();fn()};
+  $('#nx').onclick=()=>go(()=>{if(T.i==T.list.length-1){const un=T.list.filter((x,k)=>x.p==2?!T.res[k]:!T.ans[k].trim()).length; if(!un||$('#nx').dataset.c){startMarking()}else{$('#nx').dataset.c=1;$('#nx').textContent=un+' unanswered. Submit anyway?'}}else{T.i++;show()}});
+  $('#pv').onclick=()=>go(()=>{T.i--;show()});
+  $('#jmp').onchange=e=>go(()=>{T.i=+e.target.value;show()});
+}
+function startMarking(){
+  lap(); if(timer){clearInterval(timer);timer=null}
+  T.phase='mark'; T.mk=T.list.map((x,k)=>k).filter(k=>T.list[k].p!=2); T.mi=0; T.t0=Date.now();
+  if(!T.mk.length)return finish();
+  show();
+}
+async function showMark(){
+  const k=T.mk[T.mi], it=T.list[k], r=T.res[k];
+  $('#nav').innerHTML='<button id="quit">Quit paper</button>'; $('#quit').onclick=()=>nav('papers');
+  app.innerHTML=`<div class="top"><span>Marking ${T.mi+1} of ${T.mk.length} written parts (multiple choice already marked)</span></div>
+  <div class="card">${EH(it)}<div id="qb"><p class="mu">Loading...</p></div>
+  <h3>Your answer</h3><div class="q card">${T.ans[k].trim()?esc(T.ans[k]):'(blank)'}</div><div id="ms"></div><div id="fl"></div>
+  <div class="row"><button id="pv" ${T.mi?'':'disabled'}>Back</button><button class="pri" id="nx">${T.mi==T.mk.length-1?'Finish and see score':'Next'}</button></div></div>`;
+  $('#qb').innerHTML=await body(it);
+  markUI($('#ms'),it,k,r,got=>{T.res[k]={got}});
+  flagBar($('#fl'),it,{noSlip:true});
+  const keep=()=>{const got=T.res[k]?T.res[k].got:0;T.res[k]={got};if(!T.cnt[k]){T.cnt[k]=true;bump(1)}};
+  $('#nx').onclick=()=>{keep();if(T.mi==T.mk.length-1)finish();else{T.mi++;show()}};$('#pv').onclick=()=>{keep();T.mi--;show()};
+}
+document.addEventListener('keydown',e=>{if(T&&T.keys&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName))T.keys(e)});
+
+/* ---------- finish ---------- */
+function finish(force){
+  lap(); if(timer){clearInterval(timer);timer=null}
+  if(T.opt.must&&!force){const un=T.res.findIndex(r=>!r); if(un>=0){T.i=un;T.banner='Answer every question to unlock the site. This one is still open.';T.phase='attempt';return show()}}
+  if(T.phase!='done'){
+    if(T.opt.must){clearMust()}
+    const byp={}, wasExam=!!T.opt.exam;
+    T.list.forEach((it,i)=>{
+      const r=T.res[i]; const got=r?Math.min(r.got,it.m):0;
+      if(r){if(wasExam){const s=store.items[it.id]||{e:0,t:0,n:0};s.e=got;s.t=it.m;s.n=(s.n||0)+1;s.ts=Date.now();store.items[it.id]=s;X(it.id).nl=0}
+        if(wasExam)recAttempt(it,got);const xx=X(it.id);if(T.sec[i])xx.sec=Math.round(T.sec[i]);if(it.p!=2&&T.ans[i]&&T.ans[i].trim())xx.ans=T.ans[i].slice(0,2500);if(it.p==2&&r.pick)xx.pick=r.pick;xx.ts=Date.now()}
+      const b=byp[it.p]||(byp[it.p]={e:0,t:0,sec:0,n:0});b.e+=got;b.t+=it.m;b.sec+=T.sec[i];b.n++;
+    });
+    const p=P();p.runs=p.runs||[];Object.entries(byp).forEach(([pp,b])=>p.runs.push({ts:Date.now(),p:+pp,e:b.e,t:b.t,sec:Math.round(b.sec),n:b.n}));p.runs=p.runs.slice(-300);
+    if(!T.opt.exam&&!T.opt.paper){p.last=null;p.lastCleared=Date.now()}
+    const dy=p.days||(p.days=[]); if(!dy.includes(today())){dy.push(today());p.days=dy.slice(-300)}
+    T.phase='done'; T.opt=Object.assign({},T.opt,{exam:false}); save(); hello();
+  }
+  summary();
+}
+function summary(){
+  let e=0,tot=0,secs=0; const byc={};
+  T.list.forEach((it,i)=>{const r=T.res[i],got=r?Math.min(r.got,it.m):0;e+=got;tot+=it.m;secs+=T.sec[i];it.ch.forEach(c=>{const b=byc[c]||(byc[c]={e:0,t:0});b.e+=got;b.t+=it.m})});
+  $('#nav').innerHTML='';
+  const pct=tot?Math.round(e/tot*100):0;
+  let h=`<h2>${esc(T.opt.title)}</h2><div class="card"><div class="row"><span class="big">${e} / ${tot}</span><span class="mu">${pct}% · ${fmt(secs)} spent</span></div><div class="pg"><i style="width:${pct}%"></i></div></div>`;
+  h+='<h3>By topic</h3><table><tr><th>Topic</th><th>Marks</th></tr>'+Object.entries(byc).sort((a,b)=>a[1].e/a[1].t-b[1].e/b[1].t).map(([c,b])=>`<tr><td>${c}. ${CH[c]}</td><td>${b.e} / ${b.t}</td></tr>`).join('')+'</table>';
+  h+='<h3>Questions</h3><table><tr><th>Question</th><th>Marks</th><th></th></tr>'+T.list.map((it,i)=>{const r=T.res[i];return `<tr><td>${sname(it)} ${qlabel(it)}</td><td>${r?Math.min(r.got,it.m):'skipped'} / ${it.m}</td><td><button class="sm" data-r="${i}">Review</button></td></tr>`}).join('')+'</table>';
+  h+='<h3>Go through every question</h3><p class="mu">Worst first. Open one to see the question, your answer, any drawing and the mark scheme.</p><div id="rvw">'+T.list.map((it,i)=>({it,i,l:(T.res[i]?Math.min(T.res[i].got,it.m):0)/it.m})).sort((a,b)=>a.l-b.l).map(o=>entryHTML(o.it,{noRemove:true})).join('')+'</div>';
+  h+='<div class="row"><button id="again" class="pri">New test</button><button id="wk">Weak spots and mistake log</button><button id="tp">Topics</button></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{T.i=+b.dataset.r;T.phase='done';show()});bindEntries($('#rvw'),()=>{});
+  $('#again').onclick=()=>nav('custom'); $('#wk').onclick=()=>nav('weak'); $('#tp').onclick=()=>nav('topics');
+  if(pct>=70)confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('canvas');c.className='cf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const g=c.getContext('2d');
+  const cols=['#1f6f6b','#d9a21b','#c0504d','#4f81bd','#7aa95c'];const ps=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:3+Math.random()*4,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6}));
+  let f=0;const tick=()=>{g.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(++f<120)requestAnimationFrame(tick);else c.remove()};tick();
+}
+startApp();
+</script>
+</body>
+</html>
