@@ -96,6 +96,14 @@ th{color:var(--mu);font-weight:600;font-size:13px}
 .cf{position:fixed;inset:0;pointer-events:none;z-index:40}
 footer{margin-top:40px;font-size:12px;color:var(--mu)}
 @media(max-width:560px){.opts{grid-template-columns:repeat(2,1fr)}body{font-size:16px}}
+
+.tg{cursor:pointer}.tg:hover{background:var(--ln)}
+#tutb{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000}#tutb.sp{background:transparent}
+.tuthl{position:relative;z-index:1001;box-shadow:0 0 0 4px #f59e0b,0 0 0 100vmax rgba(15,23,42,.55)!important;border-radius:10px}
+#tutc{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(580px,calc(100vw - 24px));z-index:1002;background:var(--card,#fff);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;box-shadow:0 12px 44px rgba(0,0,0,.4);max-height:70vh;overflow:auto}#tutc.tpos{bottom:auto;top:14px}
+.tutn{font-size:12px;color:var(--mu);margin-bottom:2px}
+table.hm td{height:22px;border:2px solid var(--card,#fff)}table.hm th{font-size:11px;padding:2px 3px}.onlyprint{display:none}
+@media print{#nav,header,.noprint,#tutb,#tutc{display:none!important}.onlyprint{display:block}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
 .sp{font-size:12.5px;color:var(--mu,#777);margin:2px 0 8px;line-height:1.45;border-left:3px solid var(--bd,#ddd);padding-left:8px}/*P6CSS*/.p6 p{line-height:1.6}.p6d{border:1px solid var(--ln);border-radius:10px;margin:10px 0;padding:8px 14px}.p6d summary{cursor:pointer;padding:4px 0;font-size:16px}.p6d[open] summary{margin-bottom:6px}
 .p6 .nk{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);display:block;margin:10px 0 2px}.p6 .p6m .nk,.p6 .p6b .nk{margin-top:12px}
 .p6 .p6h{margin:4px 0 4px 20px;padding:0;line-height:1.6}.p6 .p6h li{margin:5px 0}.p6 ul{line-height:1.55;margin:4px 0 4px 18px;padding:0}.p6 li{margin:3px 0}
@@ -165,7 +173,7 @@ async function push(){
 async function initCloud(){
   try{
     for(let from=0;;from+=1000){
-      const {data,error}=await SB.from('progress_phys').select('key,e,t,n,ts').range(from,from+999); if(error)throw error;
+      const {data,error}=await SB.from('progress_phys').select('key,e,t,n,ts').eq('user_id',UID).range(from,from+999); if(error)throw error;
       data.forEach(v=>{const l=store.items[v.key]; if(!l||v.ts>(l.ts||0)) store.items[v.key]={e:v.e,t:v.t,n:v.n,ts:v.ts}; pushedI[v.key]=v.ts});
       if(data.length<1000)break;
     }
@@ -173,7 +181,7 @@ async function initCloud(){
     if(pr&&pr.data){store.profile=mergeProfile(pr.data,store.profile);pushed.profile=JSON.stringify(pr.data)}
     cloud=true; status='Saved to your account ('+SBUSER+')'; localSave(); push();
   }catch(e){status='Saved on this device only (sync failed)'}
-  hello(); if(!T&&['topics','weak','profile'].includes(tab))nav(tab);
+  hello(); if(!T&&['topics','weak','profile'].includes(tab))nav(tab); maybeTours();
 }
 window.profileExtra=function(){const lo=document.getElementById('lo');if(lo){lo.innerHTML='<button id="so">Log out</button>';document.getElementById('so').onclick=async()=>{await SB.auth.signOut();location.reload()}}};
 const inp='style="width:100%"';
@@ -219,7 +227,7 @@ function mergeProfile(r,l){
   const cl=Math.max(r.mustCleared||0,l.mustCleared||0); const cands=[r.must,l.must].filter(Boolean).sort((a,b)=>b.ts-a.ts);
   out.mustCleared=cl; out.must=(cands[0]&&cands[0].ts>cl)?cands[0]:null;
   const x={};for(const src of [r.x||{},l.x||{}])for(const [k,v] of Object.entries(src)){if(!x[k]||(v.ts||0)>(x[k].ts||0))x[k]=v}out.x=x;
-  const rv={};for(const src of [r.rv||{},l.rv||{}])for(const [k,v] of Object.entries(src)){if(!rv[k]||(v.ts||0)>(rv[k].ts||0))rv[k]=v}out.rv=rv;
+  const rv={};for(const src of [r.rv||{},l.rv||{}])for(const [k,v] of Object.entries(src)){if(!rv[k]||(v.ts||0)>(rv[k].ts||0))rv[k]=v}out.rv=rv;const pl={};for(const src of [r.pl||[],l.pl||[]])for(const v of src){if(!pl[v.id]||(v.ts||0)>(pl[v.id].ts||0))pl[v.id]=v}out.pl=Object.values(pl).slice(-400);out.tut=Object.assign({},r.tut,l.tut);
   const seen=new Set();out.runs=[...(r.runs||[]),...(l.runs||[])].filter(a=>{const k=a.ts+'-'+a.p;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.ts-b.ts).slice(-300);
   const dl={};for(const src of [r.daily||{},l.daily||{}])for(const [k,v] of Object.entries(src))dl[k]=Math.max(dl[k]||0,v);out.daily=dl;
   out.last=((r.last&&l.last)?(r.last.ts>l.last.ts?r.last:l.last):(r.last||l.last))||null;
@@ -242,7 +250,7 @@ async function load(){
   const [a,b,c,s4,s6,nt]=await Promise.all([j('items2.json'),j('items4.json'),j('items6.json'),j('stems4.json'),j('stems6.json'),j('notes.json').catch(()=>({}))]);
   D[2]=a;D[4]=b;D[6]=c;ST[4]=s4;ST[6]=s6;NOTES=nt;
   ALL=[...a,...b,...c]; ALL.forEach(x=>{x.id=iid(x);BY[x.id]=x});
-  nav('topics'); hello(); initCloud();
+  nav(window.START_TAB||'topics'); hello(); if(typeof SB==='undefined'||!SB)setTimeout(maybeTours,600); initCloud();
 }
 async function binUrl(p,i){
   const key=p+':'+i[0]+':'+i[1]; if(urls[key])return urls[key];
@@ -251,14 +259,14 @@ async function binUrl(p,i){
 function preload(list){list.slice(0,6).forEach(it=>{if(it.i)binUrl(it.p,it.i)})}
 
 /* ---------- helpers ---------- */
-const TABS=[['topics','Topics'],['papers','Papers'],['custom','Custom test'],['weak','Weak spots'],['revise','Revise'],['profile','Profile']];
+const TABS=[['topics','Topics'],['papers','Papers'],['custom','Custom test'],['weak','Weak spots'],['plog','Paper log'],['revise','Revise'],['profile','Profile']];
 function nav(t){
   if(timer){clearInterval(timer);timer=null}
   T=null; tab=t; window.scrollTo(0,0);
   if(P().must&&BY[P().must.ids[0]]){lockScreen();return}
   $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==t||(k=='topics'&&t=='chapter')?'on':''}" data-t="${k}">${l}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>nav(b.dataset.t));
-  ({topics,papers,custom,weak,revise,profile})[t]();
+  ({topics,papers,custom,weak,plog,revise,profile,teacher:()=>window.teacherView&&window.teacherView()})[t]();
 }
 function ring(p,sz){sz=sz||56;const r=sz/2-5,c=2*Math.PI*r,col=p==null?'var(--ln)':p>=.75?'var(--ok)':p>=.5?'var(--am)':'var(--no)';
   return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--ln)" stroke-width="5"/>${p==null?'':`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${sz*.26}" fill="currentColor">${p==null?'–':Math.round(p*100)}</text></svg>`}
@@ -814,6 +822,121 @@ function lockScreen(){
 function clearMust(){P().must=null;P().mustCleared=Date.now();save()}
 
 /* ---------- profile ---------- */
+/*PLOG-START*/
+const PLMAX={2:40,4:80,6:40};
+const plAll=()=>(P().pl||[]).filter(e=>!e.del);
+function plog(){
+  const L=plAll().sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.ts-a.ts);
+  const pcOf=e=>100*e.got/e.max;
+  const cards=[2,4,6].map(p=>{
+    const l=L.filter(e=>e.p==p);
+    if(!l.length)return `<div class="card"><b>${PN[p]}</b><p class="mu">No papers logged yet.</p></div>`;
+    const avg=l.reduce((s,e)=>s+pcOf(e),0)/l.length, best=Math.max(...l.map(pcOf));
+    const rec=l.slice(0,3), rpc=rec.reduce((s,e)=>s+pcOf(e),0)/rec.length;
+    const old=[...l].reverse();
+    const spark=old.length>1?`<svg width="100%" height="34" viewBox="0 0 120 34" preserveAspectRatio="none">${old.slice(-10).map((e,i,a)=>{const w=120/a.length-3,h=Math.max(2,pcOf(e)/100*30);return `<rect x="${i*(120/a.length)+1}" y="${32-h}" width="${w}" height="${h}" rx="2" fill="var(--ac,#1f6f66)"/>`}).join('')}</svg>`:'';
+    return `<div class="card"><div class="top"><b style="color:var(--fg)">${PN[p]}</b><span class="big" style="font-size:28px;color:var(--fg)">${gradeOf(rpc)}</span></div>
+    <div class="mu">${l.length} logged · average ${avg.toFixed(0)}% · best ${best.toFixed(0)}%</div><div class="mu">Latest 3 average ${rpc.toFixed(0)}% (${gradeOf(rpc)})</div>${spark}</div>`;
+  }).join('');
+  const lost={};
+  L.forEach(e=>(e.qs||[]).forEach(q=>{const b=lost[q.ch]||(lost[q.ch]={l:0,m:0,n:0});b.l+=q.max-q.got;b.m+=q.max;b.n++}));
+  const lr=Object.entries(lost).filter(([c,b])=>b.l>0).sort((a,b)=>b[1].l-a[1].l).slice(0,8);
+  const chOpts=Object.entries(CH).map(([k,v])=>`<option value="${k}">${k}. ${esc(v)}</option>`).join('');
+  let h=`<h2>Paper log</h2><p class="mu">Log marks from papers you did on paper or as a mock. Add the marks per question with its chapter and this page shows which chapters are costing you marks.</p><div class="grid">${cards}</div>`;
+  h+=`<div class="card"><b>Log a paper</b>
+  <div class="row"><label>Paper <select id="plp">${[2,4,6].map(p=>`<option value="${p}">${PN[p]}</option>`).join('')}</select></label>
+  <label>Date done <input id="pld" type="date"></label>
+  <label>Which paper <input id="pls" type="text" maxlength="40" placeholder="e.g. Oct/Nov 2024 P42"></label></div>
+  <div class="row"><label>Marks got <input id="plg" type="number" min="0" step="0.5" style="width:90px"></label>
+  <label>Out of <input id="plm" type="number" min="1" style="width:90px"></label>
+  <label>Minutes taken <input id="plt" type="number" min="1" style="width:90px"></label></div>
+  <details style="margin:8px 0"><summary><b>Marks per question (optional, recommended)</b></summary>
+  <p class="mu">One row per question you want tracked. Leave the total blank only if you list every question, then it adds up from these.</p>
+  <div id="plrows"></div><div class="row"><button class="sm ghost" id="pladd">Add question row</button></div></details>
+  <div class="row"><label style="flex:1">Note to self <input id="pln" type="text" maxlength="200" style="width:100%" placeholder="what went wrong, what to fix"></label></div>
+  <div class="row"><button class="pri" id="plsv">Save paper</button><span id="plmsg" class="mu"></span></div></div>`;
+  if(lr.length)h+=`<div class="card"><b>Chapters costing you the most marks</b><p class="mu">From the questions you broke down across all logged papers.</p><table><tr><th>Chapter</th><th>Marks lost</th><th>Of</th><th></th></tr>${lr.map(([c,b])=>`<tr><td>${c}. ${esc(CH[c]||'')}</td><td>${b.l}</td><td>${b.m}</td><td><div class="bar"><i style="width:${Math.round(100*b.l/b.m)}%;background:var(--no)"></i></div></td></tr>`).join('')}</table></div>`;
+  h+=`<h2>Logged papers</h2>`+(L.length?L.map(e=>{const pc=pcOf(e);
+    return `<details class="card"><summary><b>${esc(e.s||PN[e.p])}</b> <span class="mu">${PN[e.p]} · ${esc(e.d||'')}</span> <b style="float:right">${e.got}/${e.max} · ${pc.toFixed(0)}% · ${gradeOf(pc)}</b></summary>
+    ${e.mins?`<div class="mu">${e.mins} minutes${e.p&&PERMARK[e.p]?` (about ${(e.mins/e.max).toFixed(2)} min per mark)`:''}</div>`:''}
+    ${e.note?`<p>${esc(e.note)}</p>`:''}
+    ${(e.qs&&e.qs.length)?`<table><tr><th>Q</th><th>Chapter</th><th>Marks</th></tr>${e.qs.map(q=>`<tr><td>${esc(q.q||'')}</td><td>${q.ch?q.ch+'. '+esc(CH[q.ch]||''):''}</td><td>${q.got}/${q.max}</td></tr>`).join('')}</table>`:'<p class="mu">No question breakdown.</p>'}
+    <div class="row"><button class="sm ghost pldel" data-id="${e.id}">Delete</button></div></details>`}).join(''):'<p class="mu">Nothing logged yet.</p>');
+  app.innerHTML=h;
+  const rows=$('#plrows');
+  const addRow=()=>{const d=document.createElement('div');d.className='row plr';d.innerHTML=`<input class="qq" placeholder="Q" style="width:70px"><select class="qc">${chOpts}</select><input class="qg" type="number" min="0" step="0.5" placeholder="got" style="width:70px"><input class="qx" type="number" min="1" placeholder="out of" style="width:80px"><button class="sm ghost qd" type="button">x</button>`;d.querySelector('.qd').onclick=()=>d.remove();rows.appendChild(d)};
+  $('#pladd').onclick=addRow;
+  $('#pld').value=today();
+  const setMax=()=>{if(!$('#plm').dataset.u)$('#plm').value=PLMAX[+$('#plp').value]};
+  $('#plp').onchange=setMax;$('#plm').oninput=()=>$('#plm').dataset.u=1;setMax();
+  $('#plsv').onclick=()=>{
+    const say=m=>$('#plmsg').textContent=m;
+    const qs=[...rows.querySelectorAll('.plr')].map(r=>({q:r.querySelector('.qq').value.trim(),ch:+r.querySelector('.qc').value,got:parseFloat(r.querySelector('.qg').value),max:parseFloat(r.querySelector('.qx').value)})).filter(q=>q.max>0&&q.got>=0&&q.got<=q.max);
+    let got=parseFloat($('#plg').value);const max=parseFloat($('#plm').value);
+    if(isNaN(got)&&qs.length)got=qs.reduce((s,q)=>s+q.got,0);
+    if(isNaN(got)||!(max>0))return say('Enter the marks you got and what it was out of.');
+    if(got<0||got>max)return say('Marks got must be between 0 and the total.');
+    const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),d:$('#pld').value||today(),p:+$('#plp').value,s:$('#pls').value.trim(),got,max,qs,note:$('#pln').value.trim()};
+    const m=parseFloat($('#plt').value);if(m>0)e.mins=m;
+    const p=P();p.pl=(p.pl||[]).concat([e]);bump(0);save();plog();
+  };
+  app.querySelectorAll('.pldel').forEach(b=>b.onclick=ev=>{ev.preventDefault();if(b.dataset.s){const e=(P().pl||[]).find(x=>x.id==b.dataset.id);if(e){e.del=1;e.ts=Date.now()}save();plog()}else{b.dataset.s=1;b.textContent='Click again to delete'}});
+}
+/*PLOG-END*/
+
+/*TOUR-START*/
+function runTour(steps,done){
+  ['tutb','tutc'].forEach(i=>{const o=document.getElementById(i);if(o)o.remove()});
+  document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));
+  const bk=document.createElement('div');bk.id='tutb';document.body.appendChild(bk);
+  const c=document.createElement('div');c.id='tutc';document.body.appendChild(c);
+  let i=0,hl=null;
+  const clear=()=>{if(hl){hl.classList.remove('tuthl');hl=null}};
+  const end=ok=>{clear();bk.remove();c.remove();if(done)done(ok)};
+  const show=async()=>{
+    clear();const s=steps[i];
+    if(s.nav)nav(s.nav);
+    if(s.go)await s.go();
+    bk.className=s.sel?'sp':'';
+    c.className='';
+    c.innerHTML=`<div class="tutn">${i+1} of ${steps.length}</div><b style="font-size:17px">${s.t}</b><div style="margin:6px 0 10px;line-height:1.5">${s.b}</div>${s.html||''}<div class="row" style="margin-top:6px"><button class="sm ghost" id="tsk">Skip tour</button><span style="flex:1"></span>${i?'<button class="sm" id="tbk">Back</button>':''}<button class="pri" id="tnx">${i==steps.length-1?'Finish':'Next'}</button></div>`;
+    if(s.after)s.after(c);
+    setTimeout(()=>{
+      if(s.sel){const el=document.querySelector(s.sel);if(el){hl=el;el.classList.add('tuthl');el.scrollIntoView({block:'center',behavior:'smooth'});
+        setTimeout(()=>{const r=el.getBoundingClientRect();c.className=(r.top+r.height/2>innerHeight*.5)?'tpos':''},450)}}
+      else window.scrollTo({top:0,behavior:'smooth'});
+    },80);
+    c.querySelector('#tsk').onclick=()=>end(false);
+    const b=c.querySelector('#tbk');if(b)b.onclick=()=>{i--;show()};
+    c.querySelector('#tnx').onclick=()=>{if(s.onNext&&s.onNext(c)===false)return;if(i==steps.length-1)end(true);else{i++;show()}};
+  };
+  show();
+}
+const SUBJ=/Physics/.test((document.querySelector('header h1')||{}).textContent||'')?'Physics':'Biology';
+function tourDone(k){const p=P();p.tut=Object.assign({},p.tut,{[k]:Date.now()});save()}
+function studentTour(){
+  const ph=SUBJ=='Physics';
+  const steps=[
+    {t:'Welcome',b:`This is your own ${SUBJ} revision site. It has every past paper question with its mark scheme, notes in syllabus order, and tools that track what you keep getting wrong. The tour takes about a minute.`},
+    {t:'Topics',sel:'#nav [data-t=topics]',nav:'topics',b:'Pick a chapter. Each one has <b>Notes</b> in syllabus order with diagrams, and the real past questions for that chapter. Questions show the mark scheme wording after you answer.'},
+    {t:'Papers',sel:'#nav [data-t=papers]',nav:'papers',b:'Do whole papers or single years in exam conditions, with a timer if you want one. Paper 2, 4 and 6 are all in here.'},
+    {t:'Custom test',sel:'#nav [data-t=custom]',nav:'custom',b:'Build your own test from the chapters and papers you choose. Good for the night before a topic test.'},
+    {t:'Weak spots',sel:'#nav [data-t=weak]',nav:'weak',b:'Your mistake log lives here. It sorts by recurring topics so you can see what keeps costing you marks, and the "This week" box shows how you are trending. Add your own notes and drawings to any mistake.'},
+    {t:'Paper log',sel:'#nav [data-t=plog]',nav:'plog',b:'Did a paper on paper or a school mock? Log the marks here, ideally per question with its chapter, and it shows which chapters are costing you the most marks.'},
+    {t:'Revise',sel:'#nav [data-t=revise]',nav:'revise',b:ph?'Notes, the formula sheet and drill, and a Paper 6 guide with every question type and an experiment bank.':'Notes, and a Paper 6 guide with every question type and an experiment bank.'},
+    {t:'Set up your profile',sel:'#nav [data-t=profile]',nav:'profile',b:`Last step. Your name${window.HAS_TEACHER?' is what your teacher sees, so use your real one':''}. The target grade and exam date power the expected grade and countdown.${window.HAS_TEACHER?'<br><b>Your teacher can see your progress, scores and logged papers.</b>':''}`,
+      html:`<div class="row"><label>Name <input id="tn" type="text" maxlength="40" value="${esc(P().name||'')}"></label><label>Target <select id="tt"><option value="">-</option>${['100%','99%','A*','A','B','C'].map(g=>`<option ${P().target==g?'selected':''}>${g}</option>`).join('')}</select></label><label>First exam <input id="te" type="date" value="${esc(P().exam||'')}"></label></div>`,
+      onNext:c=>{const p=P();const n=c.querySelector('#tn').value.trim();if(n)p.name=n;p.target=c.querySelector('#tt').value;p.exam=c.querySelector('#te').value;save();hello()}}
+  ];
+  runTour(steps,()=>{tourDone('student');nav('topics')});
+}
+function maybeTours(){
+  const t=P().tut||{};
+  if(window.IS_TEACHER){if(!t.teacher&&window.teacherTour)window.teacherTour()}
+  else if(!t.student)studentTour();
+}
+/*TOUR-END*/
+
 function profile(){
   const p=P();
   app.innerHTML=`<h2>Profile</h2><div class="card"><p class="mu" id="stt"></p>
@@ -822,11 +945,12 @@ function profile(){
   <label>Target grade <select id="pt"><option value="">-</option>${['100%','99%','A*','A','B','C'].map(g=>`<option>${g}</option>`).join('')}</select></label>
   <label>Daily goal (questions) <input id="pg" type="number" min="1" max="500" style="width:90px"></label></div>
   <div class="row"><button class="pri" id="ps">Save details</button><span id="pm" class="mu"></span></div></div>
-  <div class="card"><b>Progress</b><p class="mu">Scores, mistake log, notes and drawings are saved per question and follow you across devices.</p><button id="rs2">Reset all progress</button> <span id="lo"></span></div>`;
+  <div class="card"><b>Progress</b><p class="mu">Scores, mistake log, notes and drawings are saved per question and follow you across devices.</p><button id="tutr" class="sm">Replay tutorial</button> <button id="rs2">Reset all progress</button> <span id="lo"></span></div>`;
   $('#stt').textContent='Status: '+status;
   $('#pn').value=p.name||'';$('#pe').value=p.exam||'';$('#pt').value=p.target||'';$('#pg').value=p.goal||20;
   $('#ps').onclick=()=>{Object.assign(P(),{name:$('#pn').value.trim(),exam:$('#pe').value,target:$('#pt').value,goal:Math.max(1,+$('#pg').value||20)});save();hello();$('#pm').textContent='Saved.'};
   $('#rs2').onclick=()=>{if($('#rs2').dataset.s){store.items={};P().x={};P().runs=[];P().daily={};P().last=null;save();$('#rs2').textContent='Done'}else{$('#rs2').dataset.s=1;$('#rs2').textContent='Click again to confirm'}};
+  $('#tutr').onclick=()=>studentTour();
   if(window.profileExtra)window.profileExtra();
 }
 
