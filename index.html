@@ -187,14 +187,31 @@ window.profileExtra=function(){const lo=document.getElementById('lo');if(lo){lo.
 const inp='style="width:100%"';
 function authScreen(msg){
   $('#nav').innerHTML=''; $('#hello').textContent='';
-  app.innerHTML=`<div class="card" style="max-width:400px"><h2 style="margin-top:0">Log in</h2>
+  app.innerHTML=`<div class="card" style="max-width:400px"><h2 style="margin-top:0">Sign up / Log in</h2>
   <div class="row"><input id="em" type="email" placeholder="Email" autocomplete="email" ${inp}></div>
   <div class="row"><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" ${inp}></div>
-  <div class="row"><button class="pri" id="li">Log in</button><button id="su">Sign up</button></div><p class="mu" id="am">${esc(msg||'New here? Sign up, then log in.')}</p></div>`;
+  <div class="row" id="cer" style="display:none"><input id="em2" type="email" placeholder="Re-enter your email to confirm" autocomplete="off" ${inp}></div>
+  <div class="row"><button class="pri" id="li">Sign up / Log in</button></div><p class="mu" id="am">${esc(msg||'First time here? Just enter an email and a password you will remember and tap Log in. Your account is made automatically.')}</p></div>`;
   const say=m=>$('#am').textContent=m;
-  $('#li').onclick=async()=>{say('Logging in...');const {data,error}=await SB.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value}); if(error)return say(error.message); afterLogin(data.session)};
-  $('#su').onclick=async()=>{say('Signing up...');const {data,error}=await SB.auth.signUp({email:$('#em').value.trim(),password:$('#pw').value}); if(error)return say(error.message);
-    if(data.session)afterLogin(data.session); else say('Check your email to confirm, then log in.')};
+  const go=async()=>{
+    const email=$('#em').value.trim(),password=$('#pw').value;
+    if(!email||!password)return say('Enter your email and password.');
+    if(password.length<6)return say('Use a password with at least 6 characters.');
+    say('Logging in...');
+    let r=await SB.auth.signInWithPassword({email,password});
+    if(!r.error)return afterLogin(r.data.session);
+    if(!/invalid login|invalid credentials/i.test(r.error.message))return say(r.error.message);
+    if($('#cer').style.display=='none'){$('#cer').style.display='';$('#em2').focus();return say('No account found for this email, so we will make one. Re-enter your email above to confirm it is typed right, then tap the button again.')}
+    if($('#em2').value.trim().toLowerCase()!==email.toLowerCase())return say('The two emails do not match. Check for typos.');
+    say('Setting up your account...');
+    const u=await SB.auth.signUp({email,password});
+    if(u.error)return say(u.error.message);
+    if(u.data.session)return afterLogin(u.data.session);
+    if(u.data.user&&u.data.user.identities&&u.data.user.identities.length===0)return say('Wrong password for this email.');
+    say('Check your email to confirm, then log in again.');
+  };
+  $('#li').onclick=go;
+  ['#em','#pw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')go()}));
 }
 async function afterLogin(session){
   UID=session.user.id; SBUSER=session.user.email; LSKEY='physquiz.v2.'+UID;
@@ -256,7 +273,7 @@ async function binUrl(p,i){
   const key=p+':'+i[0]+':'+i[1]; if(urls[key])return urls[key];
   urls[key]=getRange('img'+p+'_'+i[0],i[1],i[2]).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))); return urls[key];
 }
-function preload(list){list.slice(0,6).forEach(it=>{if(it.i)binUrl(it.p,it.i)})}
+function preload(list){list.slice(0,6).forEach(it=>{if(it.i)binUrl(it.p,it.i);(it.fg||[]).forEach(f=>binUrl(it.p,f))})}
 
 /* ---------- helpers ---------- */
 const TABS=[['topics','Topics'],['papers','Papers'],['custom','Custom test'],['weak','Weak spots'],['plog','Paper log'],['revise','Revise'],['profile','Profile']];
@@ -277,9 +294,10 @@ function chAcc(c){let e=0,t=0;ALL.forEach(it=>{if(it.ch.includes(c)){const s=sto
 const ct=t=>String(t||'').split('\n').filter(l=>!/^(ETIRW|TON|OD|NIGRAM|SIHT|NI|N)$/.test(l.trim())&&!/^\[Total:?\s*\d+\]$/.test(l.trim())).join('\n').trim();
 async function imgHTML(it){try{return `<div class="qimg"><img alt="question" src="${await binUrl(it.p,it.i)}"></div>`}catch(e){return `<div class="q card"><b>Image file missing or unreadable:</b> img${it.p}_${it.i[0]}.bin (${esc((e&&e.message)||String(e))}). Upload that file to the quiz bucket.</div>`}}
 async function body(it){
-  let h='';
-  if(it.si!=null){const s=ST[it.p][it.si]; h+=s.i?await imgHTML({p:it.p,i:s.i}):`<div class="q card">${esc(ct(s.t))}</div>`}
+  let h='',fgDone=0;
+  if(it.si!=null){const s=ST[it.p][it.si]; h+=s.i?await imgHTML({p:it.p,i:s.i}):`<div class="q card">${esc(ct(s.t))}</div>`; if(!s.i&&it.fg&&!it.i&&/\bFig/i.test(s.t||'')){fgDone=1;for(const f of it.fg)h+=await imgHTML({p:it.p,i:f})}}
   h+=it.i?await imgHTML(it):`<div class="q ${it.p==2?'':'card'}">${esc(ct(it.t))}</div>`;
+  if(it.fg&&!it.i&&!fgDone){for(const f of it.fg)h+=await imgHTML({p:it.p,i:f})}
   return h;
 }
 const pts=a=>String(a||'').split(/;\s*/).map(s=>s.replace(/^[\s\/]+|[\s\/]+$/g,'')).filter(Boolean);
@@ -448,6 +466,12 @@ async function exportDoc(list,title,say){
         if(im.hadStrokes&&!im.drew)body.push(wp('Your drawing on this question is saved on the site but could not be placed on this image.',{col:'888888',sz:18}))}
       else if(!it.i){if(im&&im.stemText)body.push(wp(im.stemText));body.push(wp(ct(it.t||'')))}
       else body.push(wp('The question image could not be loaded for this export.',{col:'888888',sz:18}));
+      if(it.fg&&!it.i){try{const fi=[];for(const f of it.fg)fi.push(await loadImg(await binUrl(it.p,f)));
+        const W=Math.max(...fi.map(m=>m.naturalWidth)),hs=fi.map(m=>m.naturalHeight*W/m.naturalWidth),H=Math.round(hs.reduce((a,b)=>a+b,0));
+        const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);let y=0;fi.forEach((m,i)=>{g.drawImage(m,0,y,W,hs[i]);y+=hs[i]});
+        const bl=await new Promise(r=>cv.toBlob(r,'image/png'));n++;const rid='rIdI'+n;media.push({name:'word/media/img'+n+'.png',data:new Uint8Array(await bl.arrayBuffer())});
+        rels.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${n}.png"/>`);
+        const cx=Math.min(5200000,W*9525),cy=Math.round(cx*H/W);body.push(wimg(rid,n,cx,cy))}catch(e){}}
       if(x.ans)body.push(wp([['Your answer: ',1],[x.ans,0]]));
       if(it.p==2)body.push(wp([['Correct answer: ',1],[it.a,0],[x.pick?'   (you picked '+x.pick+')':'',0]]));
       else{body.push(wp('Mark scheme',{bold:1,b:60,a:40}));(it.rows||[]).forEach(r=>body.push(wp([[r[0]+' ('+r[2]+' mark'+(r[2]==1?'':'s')+'): ',1],[String(r[1]).replace(/\s*;\s*/g,'; ').trim(),0],[r[3]?'\nAlso: '+r[3]:'',0]],{a:60})))}
